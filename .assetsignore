@@ -3,6 +3,7 @@
 .github
 README.md
 HANDOFF.md
+launch
 wrangler.jsonc
 .assetsignore
 .gitignore

@@ -24,6 +24,10 @@ The site is a multi-page static site, not a single long landing page.
 Shared assets: `styles.css` (design system and components) and `script.js`
 (motion, tabs, rail, form).
 
+`launch/` holds the launch-film assets, logo exports, fonts and the generation
+brief. It is repository-only and excluded from the deployed bundle by
+`.assetsignore`.
+
 ## Design direction
 
 - Warm ivory paper, deep forest, lime accent, clay for emphasis.
