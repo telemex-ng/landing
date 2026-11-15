@@ -68,8 +68,10 @@ body{font-family:InstrumentSans,sans-serif;-webkit-font-smoothing:antialiased;fo
 .card .body{padding:22px 24px 24px;position:relative}
 .card .name{font-size:21px;font-weight:600;letter-spacing:-.01em}
 .card .note{font-size:15px;line-height:1.45;color:rgba(16,28,26,.6);margin-top:7px}
-.card .tag{position:absolute;right:24px;top:24px;width:9px;height:9px;border-radius:50%;background:var(--teal);opacity:.25}
-.card.on .tag{background:var(--lime);opacity:1;box-shadow:0 0 0 4px rgba(217,255,107,.3)}
+.card .tag{display:none}
+.card .sq{display:inline-block;width:7px;height:7px;background:var(--lime);margin-right:10px;
+  vertical-align:2px;opacity:0}
+.card.on .sq{opacity:1}
 .montfoot{position:absolute;left:104px;bottom:78px;font-size:14px;letter-spacing:.05em;color:rgba(16,28,26,.5)}
 
 /* ---------- end ---------- */
@@ -189,9 +191,8 @@ function buildCards() {
         <div class="card" id="c${i}" style="left:${i * 564}px">
           <img class="shot" src="crops/${c.shot}" alt="">
           <div class="body">
-            <div class="name">${c.name}</div>
+            <div class="name"><span class="sq"></span>${c.name}</div>
             <div class="note">${c.note}</div>
-            <div class="tag"></div>
           </div>
         </div>`).join('')}
     </div>
@@ -212,10 +213,11 @@ function buildCards() {
     h2.style.transform = `translateY(${lerp(20, 0, h2In)}px)`;
 
     const enters = [0.28, 1.86, 3.42];
+    const eased = cards.map((_, i) => easeOut(seg(t, enters[i], enters[i] + 0.42)));
     let active = -1;
+    eased.forEach((a, i) => { if (a > 0.5) active = i; });
     cards.forEach((el, i) => {
-      const a = easeOut(seg(t, enters[i], enters[i] + 0.42));
-      if (a > 0.5) active = i;
+      const a = eased[i];
       el.style.opacity = a.toFixed(3);
       el.style.transform = `translateY(${lerp(56, 0, a)}px) scale(${lerp(0.975, 1, a).toFixed(4)})`;
       el.classList.toggle('on', i === active);
