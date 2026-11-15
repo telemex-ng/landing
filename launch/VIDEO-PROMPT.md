@@ -205,6 +205,24 @@ Cuts land on the beat where it is free; do not chase it. Music sits at −24 LUF
 under the voice, ducks 2 dB under each line, and resolves on "live" with a tail
 that runs to the last frame.
 
+**Music — how to licence it.** The kit ships silent on purpose: the licence has
+to be bought by the channel that publishes, not by whoever cuts the film. Ask a
+library for all four of these, in writing:
+
+1. **sync** (the right to pair music with picture), not just a download;
+2. **online advertising** — a "content"/"social" tier usually excludes paid ads;
+3. **perpetual, worldwide**, including future re-cuts of the same campaign;
+4. **stems or a 60 s / 30 s edit**, so the cutdowns re-use the same theme.
+
+Avoid tracks flagged "Content ID", "personal use" or "non-commercial" — they
+will be claimed the moment the ad runs. Institutional buyers (a hospital group)
+are typically asked to name the advertiser and the media plan at purchase.
+
+**Tempo-lock.** Both masters run at 30 fps. If the chosen bed is 90 BPM, a
+downbeat falls every 20 frames (0.667 s); the hybrid cut's points sit within ten
+frames of that grid, so a bed at 90 BPM lands on the important cuts after a nudge
+of at most a third of a second. Nudge the cut, never the pointer.
+
 **Silence is part of the mix.** The pause frame at 00:41 should be the quietest
 point in the film.
 
@@ -239,7 +257,54 @@ the platform UI, and never in the top third where the plates live.
 
 ---
 
-## 9. Master prompt for the agent
+## 9. Hybrid cut — the reference-style master
+
+`assets/motion/assembly/telemex-45s-hybrid-16x9.mp4` is a second 45 s master,
+cut in the register of a brand film rather than a product demo: three rendered
+motion scenes interleaved with the same real captures. Nothing in it is
+invented — the rendered scenes carry only type and crops of real UI, and every
+product pixel still traces back to the take.
+
+Why two masters: the §5 cut is evidence, this one is an ad. Use the hybrid for
+paid social, the homepage hero and the launch post; keep the §5 cut for demos,
+press and the sales deck, where uninterrupted product motion is the point.
+
+| Time | Beat | Source | Device |
+|---|---|---|---|
+| 00:00–04.2 | Hook | `motion/hook.mp4` | rendered — one patient / six handovers / one record, step rail |
+| 00:04.2–09.6 | 01 Register | `01-register` from 0.6 | real. Ends on "Patient created" and the queue settling |
+| 00:09.6–12.0 | 02 Schedule | `03-schedule` from 0.8 | real. Out at 3.2, before the day view opens another patient's card |
+| 00:12.0–17.0 | 03 Consult | `04-consult` from 0.0 | real. Autosave confirms on the last frame |
+| 00:17.0–21.6 | 04 Order | `motion/cards.mp4` | rendered — order → worklist → specimen, real UI crops |
+| 00:21.6–27.2 | 05 Bill | `12-bill` from 0.2 | real |
+| 00:27.2–30.8 | Payment | `13-payment` from 0.0 | real. Receipt at 3.5; out before the 4.6 white flash |
+| 00:30.8–34.4 | Results | `14-results` from 0.1 | real |
+| 00:34.4–38.0 | Release | `15-release` from 5.2 | real |
+| 00:38.0–41.0 | 06 Report | `16-report` from 0.3 | real |
+| 00:41.0–45.0 | End | `motion/end.mp4` | rendered — Hospital and Laboratory, available now |
+
+Rules specific to this cut:
+
+- **Hard cuts only**, same as §5. The paper card scene is the only light beat and
+  the contrast is the transition; do not dissolve into it.
+- **No step plates.** The number lives in the rendered scenes; a plate over live
+  UI would double up. The plates stay a device of the §5 cut.
+- **The register beat has no queue payoff.** Registration creates the patient
+  record; her visit enters today's queue through a separate walk-in flow, so the
+  beat ends on the "Patient created" confirmation and the queue settling.
+  Do not hold on the queue expecting her row to appear.
+- **The schedule beat stops at 3.2.** Later in that clip the day view opens an
+  appointment card for another patient by name; holding past it contradicts the
+  voice-over.
+- **Rendered scenes are never re-timed by hand.** `build/motion/scene.html`
+  exposes `renderAt(t)`, a pure function of time, so a frame is reproducible and
+  the sequence can be rebuilt at any length.
+- **Card crops are 1:1 with their display size** (520×325 out of the 1920 px
+  stills) so real UI stays sharp; do not enlarge them.
+
+---
+
+## 10. Master prompt for the agent
 
 > Assemble a 45-second launch film for Telemex, a modular HMIS for hospitals and
 > laboratories, using only the supplied real screen-recording clips. The story
@@ -260,13 +325,15 @@ the platform UI, and never in the top third where the plates live.
 
 ---
 
-## 10. QC before publishing
+## 11. QC before publishing
 
 - [ ] All product pixels trace back to `assets/motion/` or `assets/stills/`.
 - [ ] No generated text or invented UI anywhere in frame.
 - [ ] Patient name reads "Amaka Obi" in every shot it appears; facility reads
       "Telemex A"; no second date or facility appears.
 - [ ] Plates 01–06 each appear once, in order, and are legible at 100 %.
+- [ ] Hybrid cut only: no plate over live UI, card crops shown at 1:1, register
+      beat out before the queue, schedule beat out at 3.2.
 - [ ] Claims limited to Hospital and Laboratory available now.
 - [ ] End card holds long enough to read the URL without pausing (≥ 2 s).
 - [ ] 30 fps, no interpolated frames, no retimed pointer.
@@ -277,7 +344,7 @@ the platform UI, and never in the top third where the plates live.
 
 ---
 
-## 11. Rebuilding this kit
+## 12. Rebuilding this kit
 
 The clips are cut mechanically from the single take, so the edit and the
 documentation cannot drift:
@@ -287,6 +354,18 @@ documentation cannot drift:
 ./build/render.sh               # frames, plates, mattes, storyboard, logos
 ./build/capture/run.sh          # re-record the whole take (needs the servers)
 ```
+
+The hybrid cut adds two steps, in order:
+
+```sh
+node build/motion/render.mjs    # 3 rendered scenes → assets/motion/motion/
+node build/motion/assemble.mjs  # hybrid 45 s master + contact sheet
+```
+
+`build/motion/scene.html` holds all three scenes; `renderAt(t)` is the whole
+animation model, and `DURATIONS` in both scripts is the single place a scene
+length is set. `build/motion/assemble.mjs` refuses to cut if the EDL does not
+sum to 45.000.
 
 `CAPTURE.md` documents the recording itself: the tenant, the fixtures, the
 pointer overlay, and the two product fixes the take depends on.

@@ -24,7 +24,8 @@ launch/
 │  │  ├─ 16x9/                16 clips of real product motion, 1080p
 │  │  ├─ 9x16/                 the same, composed vertical
 │  │  ├─ 1x1/                  the same, composed square
-│  │  ├─ assembly/            picture-locked 45 s, 30 s, 15 s (silent)
+│  │  ├─ motion/               3 rendered scenes: hook, card montage, end card
+│  │  ├─ assembly/            picture-locked 45 s (pure capture + hybrid), 30 s, 15 s
 │  │  └─ manifest.json        source timecode of every cut
 │  ├─ stills/                 20 cursor-free stills, 1920 px
 │  ├─ plates/                 6 numbered step plates, transparent PNG
@@ -49,7 +50,17 @@ launch/
    `9x16/` and `1x1/`), the step plates, the two cards and the script in §7.
 4. Keep every word from the frames and plates. Nothing is lettered by the video
    model, and no UI is ever generated.
-5. Check the film against §10 before publishing.
+5. Check the film against §11 before publishing.
+
+There are two 45 s masters, and they are for different rooms:
+
+| Cut | File | Use |
+|---|---|---|
+| Capture | `telemex-45s-16x9.mp4` | evidence — demos, press, the sales deck. Six beats, unbroken product motion, step plates. |
+| Hybrid | `telemex-45s-hybrid-16x9.mp4` | the ad — paid social, homepage hero, the launch post. Kinetic hook, a card montage built from real UI crops, end card. |
+
+Both are silent, both are 45.0 s, and both use only footage from the same take.
+`VIDEO-PROMPT.md` §9 documents the hybrid shot for shot.
 
 The frames are finished artwork, not placeholders: they can go straight out as
 stills, thumbnails and end cards.
@@ -63,6 +74,8 @@ single take, so the assets cannot drift from the brand or from each other.
 ./build/render.sh                 # frames, mattes, plates, storyboard, logos
 ./build/capture/extract.mjs       # clips, stills, assemblies, manifest
 ./build/capture/run.sh            # re-record the whole take (needs the servers)
+node build/motion/render.mjs      # the 3 rendered scenes (Playwright + Chrome)
+node build/motion/assemble.mjs    # hybrid 45 s master + contact sheet
 ```
 
 Requires Node, headless Chrome (`google-chrome`) and `ffmpeg`. `CAPTURE.md` has
