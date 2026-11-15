@@ -1,0 +1,405 @@
+{
+  "source": {
+    "file": "clinic/e2e/.capture/launch.capture.ts-launch-capture-—-Amaka-Obi-full-journey/video.webm",
+    "duration": 234.2,
+    "frame": "1512×945 @ 2x, 30 fps",
+    "patient": "Amaka Obi",
+    "facility": "Telemex A",
+    "captured": "2026-11-15T17:41:42.585Z"
+  },
+  "beats": {
+    "start": 0,
+    "register": 0.001,
+    "nurse": 26.536,
+    "consult": 49.417,
+    "schedule": 53.577,
+    "investigation": 105.119,
+    "published": 115.023,
+    "order": 115.024,
+    "lab": 133.345,
+    "worklist": 136.061,
+    "specimens": 146.739,
+    "bill": 158.722,
+    "bill-form": 165.969,
+    "receipt": 179.184,
+    "results": 179.222,
+    "result-entry": 184.955,
+    "release": 205.486,
+    "released": 226.01,
+    "report": 226.012,
+    "lab-results": 230.551
+  },
+  "clips": [
+    {
+      "id": "01-register",
+      "label": "Register",
+      "note": "Front desk registers Amaka Obi; the chart starts here.",
+      "source_in": 8.2,
+      "source_out": 23.2,
+      "duration": 15,
+      "renders": {
+        "16x9": "assets/motion/16x9/01-register.mp4",
+        "9x16": "assets/motion/9x16/01-register.mp4",
+        "1x1": "assets/motion/1x1/01-register.mp4"
+      }
+    },
+    {
+      "id": "02-triage",
+      "label": "Triage",
+      "note": "Nurse records vitals and hands the patient on.",
+      "source_in": 33.54,
+      "source_out": 48.04,
+      "duration": 14.5,
+      "renders": {
+        "16x9": "assets/motion/16x9/02-triage.mp4",
+        "9x16": "assets/motion/9x16/02-triage.mp4",
+        "1x1": "assets/motion/1x1/02-triage.mp4"
+      }
+    },
+    {
+      "id": "03-schedule",
+      "label": "Schedule",
+      "note": "The doctor's day, already booked.",
+      "source_in": 52.38,
+      "source_out": 56.18,
+      "duration": 3.8,
+      "renders": {
+        "16x9": "assets/motion/16x9/03-schedule.mp4",
+        "9x16": "assets/motion/9x16/03-schedule.mp4",
+        "1x1": "assets/motion/1x1/03-schedule.mp4"
+      }
+    },
+    {
+      "id": "04-consult",
+      "label": "Consult",
+      "note": "Clinical charting on the same record.",
+      "source_in": 69.02,
+      "source_out": 74.02,
+      "duration": 5,
+      "renders": {
+        "16x9": "assets/motion/16x9/04-consult.mp4",
+        "9x16": "assets/motion/9x16/04-consult.mp4",
+        "1x1": "assets/motion/1x1/04-consult.mp4"
+      }
+    },
+    {
+      "id": "05-diagnosis",
+      "label": "Diagnosis",
+      "note": "ICD-10 diagnosis lands on the chart.",
+      "source_in": 85.62,
+      "source_out": 89.62,
+      "duration": 4,
+      "renders": {
+        "16x9": "assets/motion/16x9/05-diagnosis.mp4",
+        "9x16": "assets/motion/9x16/05-diagnosis.mp4",
+        "1x1": "assets/motion/1x1/05-diagnosis.mp4"
+      }
+    },
+    {
+      "id": "06-plan",
+      "label": "Plan",
+      "note": "Plan and investigations in one tab.",
+      "source_in": 90.62,
+      "source_out": 96.02,
+      "duration": 5.4,
+      "renders": {
+        "16x9": "assets/motion/16x9/06-plan.mp4",
+        "9x16": "assets/motion/9x16/06-plan.mp4",
+        "1x1": "assets/motion/1x1/06-plan.mp4"
+      }
+    },
+    {
+      "id": "07-investigation",
+      "label": "Investigation",
+      "note": "Consultation order sent to the lab.",
+      "source_in": 99.62,
+      "source_out": 104.62,
+      "duration": 5,
+      "renders": {
+        "16x9": "assets/motion/16x9/07-investigation.mp4",
+        "9x16": "assets/motion/9x16/07-investigation.mp4",
+        "1x1": "assets/motion/1x1/07-investigation.mp4"
+      }
+    },
+    {
+      "id": "08-published",
+      "label": "Published",
+      "note": "Consultation published.",
+      "source_in": 111.42,
+      "source_out": 113.92,
+      "duration": 2.5,
+      "renders": {
+        "16x9": "assets/motion/16x9/08-published.mp4",
+        "9x16": "assets/motion/9x16/08-published.mp4",
+        "1x1": "assets/motion/1x1/08-published.mp4"
+      }
+    },
+    {
+      "id": "09-order",
+      "label": "Order",
+      "note": "Front desk raises the laboratory request.",
+      "source_in": 117.42,
+      "source_out": 122.62,
+      "duration": 5.2,
+      "renders": {
+        "16x9": "assets/motion/16x9/09-order.mp4",
+        "9x16": "assets/motion/9x16/09-order.mp4",
+        "1x1": "assets/motion/1x1/09-order.mp4"
+      }
+    },
+    {
+      "id": "10-worklist",
+      "label": "Worklist",
+      "note": "The lab receives it and starts the work.",
+      "source_in": 135.56,
+      "source_out": 138.36,
+      "duration": 2.8,
+      "renders": {
+        "16x9": "assets/motion/16x9/10-worklist.mp4",
+        "9x16": "assets/motion/9x16/10-worklist.mp4",
+        "1x1": "assets/motion/1x1/10-worklist.mp4"
+      }
+    },
+    {
+      "id": "11-specimens",
+      "label": "Specimens",
+      "note": "Specimen collected against the request.",
+      "source_in": 149.64,
+      "source_out": 154.24,
+      "duration": 4.6,
+      "renders": {
+        "16x9": "assets/motion/16x9/11-specimens.mp4",
+        "9x16": "assets/motion/9x16/11-specimens.mp4",
+        "1x1": "assets/motion/1x1/11-specimens.mp4"
+      }
+    },
+    {
+      "id": "12-bill",
+      "label": "Bill",
+      "note": "The bill is built from the order, not retyped.",
+      "source_in": 164.22,
+      "source_out": 172.32,
+      "duration": 8.1,
+      "renders": {
+        "16x9": "assets/motion/16x9/12-bill.mp4",
+        "9x16": "assets/motion/9x16/12-bill.mp4",
+        "1x1": "assets/motion/1x1/12-bill.mp4"
+      }
+    },
+    {
+      "id": "13-payment",
+      "label": "Payment",
+      "note": "Payment taken, receipt issued.",
+      "source_in": 173.58,
+      "source_out": 178.38,
+      "duration": 4.8,
+      "renders": {
+        "16x9": "assets/motion/16x9/13-payment.mp4",
+        "9x16": "assets/motion/9x16/13-payment.mp4",
+        "1x1": "assets/motion/1x1/13-payment.mp4"
+      }
+    },
+    {
+      "id": "14-results",
+      "label": "Results",
+      "note": "Results entered and verified.",
+      "source_in": 184.16,
+      "source_out": 188.56,
+      "duration": 4.4,
+      "renders": {
+        "16x9": "assets/motion/16x9/14-results.mp4",
+        "9x16": "assets/motion/9x16/14-results.mp4",
+        "1x1": "assets/motion/1x1/14-results.mp4"
+      }
+    },
+    {
+      "id": "15-release",
+      "label": "Release",
+      "note": "Report released to the clinician.",
+      "source_in": 211.39,
+      "source_out": 220.79,
+      "duration": 9.4,
+      "renders": {
+        "16x9": "assets/motion/16x9/15-release.mp4",
+        "9x16": "assets/motion/9x16/15-release.mp4",
+        "1x1": "assets/motion/1x1/15-release.mp4"
+      }
+    },
+    {
+      "id": "16-report",
+      "label": "Report",
+      "note": "The doctor opens the released report.",
+      "source_in": 230.35,
+      "source_out": 234.15,
+      "duration": 3.8,
+      "renders": {
+        "16x9": "assets/motion/16x9/16-report.mp4",
+        "9x16": "assets/motion/9x16/16-report.mp4",
+        "1x1": "assets/motion/1x1/16-report.mp4"
+      }
+    }
+  ],
+  "cuts": [
+    {
+      "file": "assets/motion/assembly/telemex-45s-16x9.mp4",
+      "axis": "16x9",
+      "duration": 45,
+      "segments": [
+        {
+          "clip": "01-register",
+          "in": 0,
+          "duration": 4.4
+        },
+        {
+          "clip": "03-schedule",
+          "in": 0,
+          "duration": 3.8
+        },
+        {
+          "clip": "04-consult",
+          "in": 0.2,
+          "duration": 4.4
+        },
+        {
+          "clip": "05-diagnosis",
+          "in": 0.1,
+          "duration": 3.8
+        },
+        {
+          "clip": "07-investigation",
+          "in": 0,
+          "duration": 4
+        },
+        {
+          "clip": "09-order",
+          "in": 0.6,
+          "duration": 4.2
+        },
+        {
+          "clip": "12-bill",
+          "in": 0.2,
+          "duration": 4.4
+        },
+        {
+          "clip": "14-results",
+          "in": 0.1,
+          "duration": 4.4
+        },
+        {
+          "clip": "15-release",
+          "in": 5.2,
+          "duration": 4
+        },
+        {
+          "clip": "16-report",
+          "in": 0.3,
+          "duration": 3.2
+        },
+        {
+          "clip": "@quote",
+          "in": 0,
+          "duration": 1.8
+        },
+        {
+          "clip": "@live",
+          "in": 0,
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "file": "assets/motion/assembly/telemex-30s-16x9.mp4",
+      "axis": "16x9",
+      "duration": 30,
+      "segments": [
+        {
+          "clip": "01-register",
+          "in": 0.4,
+          "duration": 3.4
+        },
+        {
+          "clip": "03-schedule",
+          "in": 0,
+          "duration": 3.4
+        },
+        {
+          "clip": "04-consult",
+          "in": 0.2,
+          "duration": 3.8
+        },
+        {
+          "clip": "09-order",
+          "in": 0.6,
+          "duration": 3.4
+        },
+        {
+          "clip": "12-bill",
+          "in": 0.4,
+          "duration": 3.8
+        },
+        {
+          "clip": "14-results",
+          "in": 0.4,
+          "duration": 3.4
+        },
+        {
+          "clip": "15-release",
+          "in": 5.8,
+          "duration": 3.4
+        },
+        {
+          "clip": "@quote",
+          "in": 0,
+          "duration": 2.2
+        },
+        {
+          "clip": "@live",
+          "in": 0,
+          "duration": 3.2
+        }
+      ]
+    },
+    {
+      "file": "assets/motion/assembly/telemex-15s-9x16.mp4",
+      "axis": "9x16",
+      "duration": 15,
+      "segments": [
+        {
+          "clip": "01-register",
+          "in": 0.8,
+          "duration": 2
+        },
+        {
+          "clip": "03-schedule",
+          "in": 0.6,
+          "duration": 2
+        },
+        {
+          "clip": "04-consult",
+          "in": 1,
+          "duration": 2
+        },
+        {
+          "clip": "09-order",
+          "in": 1.2,
+          "duration": 2
+        },
+        {
+          "clip": "12-bill",
+          "in": 1.6,
+          "duration": 2
+        },
+        {
+          "clip": "16-report",
+          "in": 0.8,
+          "duration": 2
+        },
+        {
+          "clip": "@live",
+          "in": 0,
+          "duration": 3
+        }
+      ]
+    }
+  ]
+}

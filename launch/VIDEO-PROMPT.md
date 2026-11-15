@@ -1,41 +1,49 @@
-# Telemex launch film — generation brief
+# Telemex launch film — edit brief
 
 **Product:** Telemex — the modular HMIS for hospitals and laboratories.
-**Occasion:** public launch. The site and both packages go live today.
-**Runtime:** 30 s master, 15 s cutdown.
+**Occasion:** public launch. Hospital and Laboratory go live today.
+**Runtime:** 45 s master, 30 s and 15 s cutdowns.
 **Formats:** 16:9 master, 9:16 vertical, 1:1 square.
-**Tone:** quiet confidence. Editorial, not hype. One idea: *one record, every care team.*
+**Footage:** one continuous, real screen recording of the six-step outpatient
+journey — Register → Schedule → Consult → Order → Bill → Report — with the same
+patient, Amaka Obi, the same facility (Telemex A) and the same day.
 
-Everything an agent needs is in this folder. Read §2 before generating anything;
-those rules are the difference between a film we can publish and one we cannot.
+This is not a UI mock-up and not a stock-footage film. Every pixel of product on
+screen is a real capture of the software running; the edit's job is to choose
+what to show and to typeset the words around it. The clip library, the beat
+sheet and the picture-locked cuts are all in this folder.
 
 ---
 
 ## 1. The idea in one paragraph
 
-A hospital is a sequence of handovers — front desk, clinic, laboratory, finance. Most
-software makes each department keep its own copy, so the patient repeats their story
-and the truth splits. Telemex keeps one record, so every handover reads from the same
-chart. The film shows that sequence as a calm, continuous movement: one record carried
-from arrival to result to invoice, ending on the announcement that the product is live.
+A hospital is a sequence of handovers. Front desk, nurse, doctor, laboratory,
+cashier — most software gives each of them their own copy of the patient, so she
+repeats her story and the truth splits. Telemex keeps one record, so each
+handover reads from the chart the last one wrote. The film follows one patient
+through all six handovers in real time, then stops and says the thing the
+sequence proves: *one record, every care team.*
 
-There are no actors, no stock footage of doctors, no dramatised patients. The product
-is the subject. Typography, real screens and pacing carry the film.
+There are no actors, no stock clinicians, no dramatised patients, no device
+mock-ups. The product is the subject.
 
 ---
 
 ## 2. Non-negotiables
 
-**Never generate text with the video model.** Every word on screen comes from the
-supplied frame PNGs, or is typeset in the edit with the fonts in `assets/fonts/`.
-Video models render type badly and will mangle "Telemex". If a shot needs a headline,
-use the matching still from `assets/frames/` and move it in the edit.
+**Never generate text with the video model.** Every word on screen is typeset in
+the edit from the supplied frames and plates, or already exists inside the
+recorded UI. Video models mangle type, and a misspelled "Telemex" is a
+publishing blocker. If a shot needs a headline, use the matching frame from
+`assets/frames/`.
 
-**Never invent product UI.** Use only `assets/screens/*.webp` and the composed frames.
-Do not generate a dashboard, a chart, a patient row or a "results" screen. Every pixel
-of UI in the film must come from a real capture.
+**Never generate product UI.** Do not synthesise a dashboard, a chart, a patient
+row, a result table or a notification. If the edit needs a screen, use a clip or
+a still from this folder — they come from one take, and consistency is the
+whole point. The only permitted transformation of UI footage is a scale/crop
+that stays inside the recorded frame (see §6).
 
-**Never add a claim we have not shipped.** The only status statements permitted:
+**Never add a claim we have not shipped.** The only status statements allowed:
 
 | May say | Must not say |
 |---|---|
@@ -45,17 +53,22 @@ of UI in the film must come from a real capture.
 | White-label deployment, book a demo | HIPAA / SOC 2 / ISO / CLIA compliance, "clinically validated" |
 | Hospital Pharmacy — in development *(optional)* | Hospital Pharmacy as available, "live dispensing" |
 
-No invented statistics ("40% faster", "used by 120 hospitals"), no customer logos, no
-testimonials, no before/after claims. The demo patient names visible in the captures are
-fictional and already public — leave them as they are.
+No invented statistics ("40% faster", "used by 120 hospitals"), no customer
+logos, no testimonials, no before/after claims. Amaka Obi and the staff names in
+the footage are fictional demo data belonging to the demo tenant; leave them
+exactly as captured. Do not add new names.
 
-**Never use:** stock footage of clinicians, smiling patient cutaways, stethoscopes,
-heartbeat lines, red medical crosses, gloved hands, pills tumbling, handshake shots,
-lens flares, glitch transitions, 3D device mockups spinning, or a voice that sounds like
-a startup ad.
+**Never use:** stock footage of clinicians, smiling patient cutaways,
+stethoscopes, heartbeat lines, red medical crosses, gloved hands, pills
+tumbling, handshake shots, lens flares, glitch transitions, spinning 3D devices,
+or a voice that sounds like a startup ad.
 
-**Do not rotate, recolour or re-space the logo.** Lockups are supplied. The lime square
-inside the mark is not optional and never changes colour.
+**Do not rotate, recolour or re-space the logo.** Lockups are supplied. The lime
+square inside the mark is not optional and never changes colour.
+
+**Do not speed up, reverse or freeze the pointer.** The motion in these clips is
+how a person actually used the product. Retiming it to look "snappier" is the
+one thing that makes real footage read as fake.
 
 ---
 
@@ -63,259 +76,217 @@ inside the mark is not optional and never changes colour.
 
 | # | Deliverable | Spec |
 |---|---|---|
-| 1 | Master | 3840×2160, 30 fps, 30.0 s, H.264 High, 45–60 Mbps, −14 LUFS, −1 dBTP |
-| 2 | Web master | 1920×1080, 30 fps, 16 Mbps |
-| 3 | Vertical | 1080×1920, 30 fps, 30 s and 15 s |
+| 1 | Master | 1920×1080, 30 fps, 45.0 s, H.264 High, 12–20 Mbps, −14 LUFS, −1 dBTP |
+| 2 | Cutdown | 1920×1080, 30 fps, 30.0 s, same loudness |
+| 3 | Vertical | 1080×1920, 30 fps, 45 s and 15 s |
 | 4 | Square | 1080×1080, 30 fps, 15 s |
-| 5 | Stills | 4 × 3840×2160 PNG: hook, quote, end card, key art (`assets/frames/4k/`) |
+| 5 | Stills | 4 × 1920×1080 PNG: hook, quote, end card, key art (`assets/frames/`) |
 | 6 | Captions | `launch-film.srt` plus burned-in variants for 9:16 and 1:1 |
 
-Frame rate stays 30 fps. Do not interpolate to 60. No motion blur beyond what the
-camera move implies. Black is `#0C2A25`, never `#000000`.
+Native resolution is 1920×1080: the capture is a 1512×945 viewport at 2× device
+pixel ratio. Do not deliver a 4K master — upscaling UI text only makes it soft.
+Frame rate stays 30 fps; do not interpolate to 60. Matte black is `#0C2A25`,
+never `#000000`. Every cut is a hard cut: no dissolves between product shots,
+no whip pans, no zoom transitions.
 
 ---
 
-## 4. Asset manifest
+## 4. The clip library
 
-All paths are relative to this folder.
+`assets/motion/` — silent H.264, 30 fps, `+faststart`, cut from the master take.
+Every clip is graded nothing and matted on the brand field, so they intercut
+without matching work.
 
-**Frames — use as plates / first frames** (`assets/frames/`, 1920×1080 unless noted;
-4K versions in `assets/frames/4k/`)
+- `assets/motion/16x9/` — all sixteen clips, 1920×1080. **Use these by default.**
+- `assets/motion/9x16/` — the same sixteen clips, 1080×1920, already composed
+  for vertical: the screen sits in a band with the wordmark below and clear
+  space above for a plate or caption.
+- `assets/motion/1x1/` — the same sixteen, 1080×1080.
+- `assets/motion/assembly/` — picture-locked reference cuts (silent):
+  `telemex-45s-16x9.mp4`, `telemex-30s-16x9.mp4`, `telemex-15s-9x16.mp4`.
+  **Match their rhythm.** They exist so the edit has a spine, not so it has to
+  be re-timed.
+- `assets/motion/manifest.json` — the source timecode of every cut.
 
-| File | Size | Use |
-|---|---|---|
-| `01-hook-16x9.png` | 1920×1080 | Beat 1 title card |
-| `02-product-16x9.png` | 1920×1080 | Beat 4 platform card |
-| `03-quote-16x9.png` | 1920×1080 | Beat 5 principle card |
-| `04-live-16x9.png` | 1920×1080 | Beat 6 end card |
-| `05-hook-9x16.png` | 1080×1920 | Vertical hook |
-| `06-live-9x16.png` | 1080×1920 | Vertical end card |
-| `07-keyart-1x1.png` | 1080×1080 | Square / thumbnail |
-| `08-lower-third.png` | 1920×1080, alpha | Overlay chip if a caption is needed |
-| `04-live-16x9.png` in `4k/` | 3840×2160 | Final hold, for punch-ins |
+| Clip | Source | Length | What happens |
+|---|---|---|---|
+| `01-register.mp4` | 00:08.2–00:23.2 | 15.0 s | Front desk registers Amaka Obi; the chart starts here. |
+| `02-triage.mp4` | 00:33.5–00:48.0 | 14.5 s | Nurse records vitals and hands the patient on. |
+| `03-schedule.mp4` | 00:52.4–00:56.2 | 3.8 s | The doctor's day, already booked. |
+| `04-consult.mp4` | 01:09.0–01:14.0 | 5.0 s | Clinical charting on the same record. |
+| `05-diagnosis.mp4` | 01:25.6–01:29.6 | 4.0 s | ICD-10 diagnosis lands on the chart. |
+| `06-plan.mp4` | 01:30.6–01:36.0 | 5.4 s | Plan and investigations in one tab. |
+| `07-investigation.mp4` | 01:39.6–01:44.6 | 5.0 s | Consultation order sent to the lab. |
+| `08-published.mp4` | 01:51.4–01:53.9 | 2.5 s | Consultation published. |
+| `09-order.mp4` | 01:57.4–02:02.6 | 5.2 s | Front desk raises the laboratory request. |
+| `10-worklist.mp4` | 02:15.6–02:18.4 | 2.8 s | The lab receives it and starts the work. |
+| `11-specimens.mp4` | 02:29.6–02:34.2 | 4.6 s | Specimen collected against the request. |
+| `12-bill.mp4` | 02:44.2–02:52.3 | 8.1 s | The bill is built from the order, not retyped. |
+| `13-payment.mp4` | 02:53.6–02:58.4 | 4.8 s | Payment taken, receipt issued. |
+| `14-results.mp4` | 03:04.2–03:08.6 | 4.4 s | Results entered and verified. |
+| `15-release.mp4` | 03:31.4–03:40.8 | 9.4 s | Report released to the clinician. |
+| `16-report.mp4` | 03:50.3–03:54.2 | 3.8 s | The doctor opens the released report. |
 
-**Real product captures** (`assets/screens/`, 2200×1375, 16:10, fictional demo data)
+**Stills** (`assets/stills/`, 1920 px wide) are the cursor-free versions of the
+same moments, for holds, thumbnails and any frame that needs to sit still.
 
-| File | Shows |
-|---|---|
-| `front-desk-dashboard.webp` | Registration, visit flow, waiting/complete counts |
-| `lab-dashboard-reception.webp` | Laboratory reception, patient lookup, requests |
-| `admin-dashboard.webp` | Facility metrics, today's flow, visit outcomes |
-| `admin-dashboard-finance.webp` | Finance policy, refund bands, cash collection |
-| `admin-dashboard-plan.webp` | Plan and package configuration |
-
-**Logo** (`assets/logo/`)
-
-- `logo-lockup-light.png` — 3200×920, transparent, for dark surfaces (primary)
-- `logo-lockup-dark.png` — 3200×920, transparent, for paper surfaces
-- `logo-mark-light.png`, `logo-mark-lime.png` — 1040×1040, transparent
-- `telemex-lockup-light.svg`, `telemex-lockup-dark.svg`, `telemex-mark*.svg`, `telemex-wordmark.svg`
-
-**Type** (`assets/fonts/`) — Fraunces (display), Instrument Sans (text). Both variable,
-OFL licensed, licences included. Use them for any text added in the edit.
-
-**Reference** (`assets/refs/`)
-
-- `brand-sheet.png` — palette, type, logo rules, claim guardrails
-- `storyboard.png` — the six beats with timecodes
+**Step plates** (`assets/plates/plate-01-register.png` … `plate-06-report.png`,
+transparent PNG at 2×) are the numbered chips that carry the story: `01
+REGISTER`, `02 SCHEDULE`, `03 CONSULT`, `04 ORDER`, `05 BILL`, `06 REPORT`. Lay
+one on the first ~2 s of each beat, bottom-left, at 1× size for 1920×1080
+(≈ 700 px wide). They are the only added graphic element inside product shots.
 
 ---
 
-## 5. Beat sheet — 30 s master
+## 5. Beat sheet — 45 s master
 
-| Time | Beat | Picture | On-screen | Audio |
+| Time | Beat | Picture | Overlay | Voice |
 |---|---|---|---|---|
-| 00:00–00:04 | Hook | `01-hook-16x9`. Push in 100→103%. Lime eyebrow first, then the headline, then the sub-line. | One record. Every care team. | Sub pulse in, room tone, no VO until 00:02 |
-| 00:04–00:10 | The record | `front-desk-dashboard.webp` inside a dark card. Slow lateral drift left→right, 6% over 6 s, landing on the metric row. | *(none — let the UI speak)* | Four soft clicks on the four sentences |
-| 00:10–00:16 | Departments | `lab-dashboard-reception.webp`, then a 12-frame dissolve to `admin-dashboard-finance.webp`. Each drifts 4%. | Nothing is re-typed. | Paper texture, low marimba |
-| 00:16–00:21 | The platform | `02-product-16x9`. The card is already composed; push in 100→106% and settle. | The record moves with the patient. | Music opens, one clean low note |
-| 00:21–00:26 | Principle | `03-quote-16x9` on paper. Hold, with a 3% push and a 400 ms mask reveal of the type block. | A hospital does not run on paperwork… | Music thins to a single sustained tone |
-| 00:26–00:30 | Live | `04-live-16x9`. Logo settles 2 px, availability rows fade up, CTA pill arrives last with a 120 ms ease. | Telemex is live. / Hospital — available now / Laboratory — available now / telemex.com.ng | Resolve, soft impact on "live", tail out |
+| 00:00–00:04 | 01 Register | `01-register.mp4`, in at 0.0. The registration form fills. | `plate-01-register`, fades in at 00:00.6 | "Amaka arrives at nine." |
+| 00:04–00:08 | 02 Schedule | `03-schedule.mp4` from 0.0. Calendar, then the appointment popover. | `plate-02-schedule` | "Her clinic day is already on the doctor's calendar." |
+| 00:08–00:12 | 03 Consult | `04-consult.mp4` from 0.2. Charting writes into the same chart. | `plate-03-consult` | "The chart she built at the desk is the chart the doctor reads." |
+| 00:12–00:16 | Diagnosis | `05-diagnosis.mp4` from 0.1. Two ICD-10 codes land; autosave confirms. | — | "Findings become a diagnosis. The diagnosis becomes a plan." |
+| 00:16–00:20 | Investigation | `07-investigation.mp4` from 0.0. Tests added, order generated. | — | "The order reaches the lab before she leaves the desk." |
+| 00:20–00:25 | 04 Order | `09-order.mp4` from 0.6. Front desk raises the laboratory request. | `plate-04-order` | "Raised once, at the front desk." |
+| 00:25–00:29 | 05 Bill | `12-bill.mp4` from 0.2. Department bill, then the invoice for ₦17,000. | `plate-05-bill` | "Seventeen thousand naira — built from the order, not retyped." |
+| 00:29–00:33 | Results | `14-results.mp4` from 0.1. Results entered, verified. | — | "By afternoon the results are in, verified and released." |
+| 00:33–00:37 | Release | `15-release.mp4` from 5.2. Release dialog, then "Report released". | — | — |
+| 00:37–00:41 | 06 Report | `16-report.mp4` from 0.3. The doctor reads the released report. | `plate-06-report`, fades in at 00:37.4 | "The doctor reads the report in the same record." |
+| 00:41–00:42.4 | Pause | `assets/frames/03-quote-16x9.png`, held. 3 % push, no other move. | — | "One record. Every handover." |
+| 00:42.4–00:45 | Live | `assets/frames/04-live-16x9.png`, held still. Availability rows, then the CTA. | — | "Telemex is live." |
 
-Cut rhythm: 4 s, 6 s, 6 s, 5 s, 5 s, 4 s. Hold the end card still for the final
-1.5 s — no zoom, no shimmer. The URL must be readable without pausing.
+The plates are the only text inside product shots. Do not add captions over
+UI beyond the plate; if a line of VO needs a visual anchor, cut to the next
+beat early instead.
 
 ---
 
-## 6. Script
+## 6. Reframing rules
 
-**Voice over — 70 words, ~30 s at a measured pace.** Warm, low, unhurried. British or
-neutral West-African English. No upward inflection, no smiling delivery, no "Hey guys".
+The 9:16 and 1:1 clips are already composed: the screen is fitted by height into
+a brand matte with the wordmark below. Use them as they are.
 
-| In | Line |
-|---|---|
-| 00:02 | Every hospital runs on the same handful of moments. |
-| 00:06 | A patient arrives. A decision is made. A result comes back. A bill is settled. |
-| 00:11 | When every department keeps its own version, the patient repeats themselves — and the truth splits. |
-| 00:17 | Telemex keeps one record, so the chart, the order, the result and the invoice are the same story. |
-| 00:23 | Modular. White-label. Live today. |
-| 00:27 | One record. Every care team. |
+If a vertical cut needs a closer read of a field, punch in on the 16:9 clip —
+**but never past 105 %**, and never with a crop that cuts the app's own chrome
+(sidebar, header, tabs) out of frame. The screen is dense; a close crop that
+loses context reads as a different product. Prefer the composed vertical clip.
 
-**On-screen text (exact strings, no rewording)**
+Two things the footage already does that the edit should not undo:
 
+- The pointer is real, human-speed, and sometimes idles. Let it.
+- Typing is real typing, at reading speed. Do not time-remap it.
+
+---
+
+## 7. Voice and music
+
+**Voice.** ~95 words, 45 s, warm and unhurried, 135–145 wpm. Lower-middle
+register, level, no rising taglines. Nigerian English is preferred; a neutral
+British or West-African-influenced read also works. The voice is a registrar
+explaining a process to a colleague, not an announcer selling anything.
+
+**Script (final, record as written):**
+
+> Amaka arrives at nine.
+> Her clinic day is already on the doctor's calendar.
+> The chart she built at the desk is the chart the doctor reads.
+> Findings become a diagnosis. The diagnosis becomes a plan.
+> The order reaches the lab before she leaves the desk.
+> Raised once, at the front desk.
+> Seventeen thousand naira — built from the order, not retyped.
+> By afternoon the results are in, verified and released.
+> The doctor reads the report in the same record.
+> One record. Every handover.
+> Telemex is live.
+
+**Music.** One restrained bed: soft mallet or felt piano, a low sustained pad,
+light room tone. 84–92 BPM, no build-drop, no risers, no "corporate uplift".
+Cuts land on the beat where it is free; do not chase it. Music sits at −24 LUFS
+under the voice, ducks 2 dB under each line, and resolves on "live" with a tail
+that runs to the last frame.
+
+**Silence is part of the mix.** The pause frame at 00:41 should be the quietest
+point in the film.
+
+---
+
+## 8. Cutdowns
+
+**30 s** (`assets/motion/assembly/telemex-30s-16x9.mp4` is the locked order):
+
+| Time | Beat | Clip |
+|---|---|---|
+| 00:00–00:03.4 | Register | `01-register` from 0.4 |
+| 00:03.4–00:06.8 | Schedule | `03-schedule` from 0.0 |
+| 00:06.8–00:10.6 | Consult | `04-consult` from 0.2 |
+| 00:10.6–00:14.0 | Order | `09-order` from 0.6 |
+| 00:14.0–00:17.8 | Bill | `12-bill` from 0.4 |
+| 00:17.8–00:21.2 | Results | `14-results` from 0.4 |
+| 00:21.2–00:24.6 | Release | `15-release` from 5.8 |
+| 00:24.6–00:26.8 | Pause | quote card |
+| 00:26.8–00:30.0 | Live | end card |
+
+VO: keep lines 1, 3, 5, 7, 10, 11. Drop the rest — do not speed the read.
+
+**15 s** (`telemex-15s-9x16.mp4`): six beats at 2 s each — register, schedule,
+consult, order, bill, report — then the end card for 3 s. No VO except "Telemex
+is live." on the card. Vertical only; the square 15 uses the same six beats and
+`07-keyart-1x1.png` as the card.
+
+Captions are burned in for 9:16 and 1:1 and delivered as a sidecar for 16:9.
+Set them in Instrument Sans 500, 42 px at 1080 wide, one line, bottom-safe with
+the platform UI, and never in the top third where the plates live.
+
+---
+
+## 9. Master prompt for the agent
+
+> Assemble a 45-second launch film for Telemex, a modular HMIS for hospitals and
+> laboratories, using only the supplied real screen-recording clips. The story
+> is one patient — Amaka Obi — moving through six handovers in one day:
+> register, schedule, consult, order, bill, report. Cut it as a calm, continuous
+> sequence on hard cuts, in the order given by `assets/motion/assembly/telemex-45s-16x9.mp4`.
+> The product is the subject: no actors, no stock footage, no generated UI, no
+> generated text. Every on-screen word is either already in the recording or
+> comes from the supplied frames and step plates. Overlay one numbered step
+> plate (01 Register … 06 Report) at the start of each beat. Hold the paper
+> quote card for 1.8 s at 00:41 and the "Telemex is live" card for the last
+> 2.6 s, with "Hospital — available now" and "Laboratory — available now".
+> Voice: warm, unhurried, ~95 words, never salesy. Music: restrained, felt
+> piano and a low pad, no risers or drops, resolves on "live". Deliver
+> 1920×1080 30 fps, a 30 s cut, a 1080×1920 15 s cut, a 1080×1080 15 s cut,
+> captions, and four stills. Do not upscale, do not add claims, do not
+> re-time the pointer.
+
+---
+
+## 10. QC before publishing
+
+- [ ] All product pixels trace back to `assets/motion/` or `assets/stills/`.
+- [ ] No generated text or invented UI anywhere in frame.
+- [ ] Patient name reads "Amaka Obi" in every shot it appears; facility reads
+      "Telemex A"; no second date or facility appears.
+- [ ] Plates 01–06 each appear once, in order, and are legible at 100 %.
+- [ ] Claims limited to Hospital and Laboratory available now.
+- [ ] End card holds long enough to read the URL without pausing (≥ 2 s).
+- [ ] 30 fps, no interpolated frames, no retimed pointer.
+- [ ] Loudness −14 LUFS integrated, true peak ≤ −1 dBTP; music never masks VO.
+- [ ] Captions match the read word for word, including "naira".
+- [ ] Vertical and square cuts keep the app chrome in frame.
+- [ ] No stock footage, no compliance badges, no invented numbers.
+
+---
+
+## 11. Rebuilding this kit
+
+The clips are cut mechanically from the single take, so the edit and the
+documentation cannot drift:
+
+```sh
+./build/capture/extract.mjs     # clips, stills, assemblies, manifest
+./build/render.sh               # frames, plates, mattes, storyboard, logos
+./build/capture/run.sh          # re-record the whole take (needs the servers)
 ```
-TELEMEX
-One record. Every care team.
-A modular HMIS for hospitals and laboratories.
-Hospital — available now
-Laboratory — available now
-telemex.com.ng
-Book a demo · White-label deployment
-```
 
-The end card already contains all of these. Do not add a supered URL over other shots.
-
-**Captions** (if burned in): max two lines, 6 words per line, sentence case, Instrument
-Sans Medium, 32 px at 1080p, 4% background scrim, never over the logo or the CTA.
-
----
-
-## 7. Shot prompts
-
-Use these one at a time. Every prompt assumes the named still is supplied as the first
-frame / image reference. Keep motion under 6% scale and 2% position unless stated.
-
-### Shot 1 — Hook (4 s)
-
-> A still title card on deep forest green. The camera pushes in almost imperceptibly,
-> 3% over four seconds, with a soft ease-in-out. A very faint lime glow moves slowly
-> behind the type from top right. Paper grain is static — it must not crawl or flicker.
-> The typography is a supplied image: it does not re-render, warp, blur or change.
-> No light leaks, no particles, no lens flare, no camera shake.
-
-### Shot 2 — The record (6 s)
-
-> A real hospital dashboard capture, presented as a large image on a dark forest field
-> with a thin light border and a deep soft shadow. The camera drifts laterally from
-> left to right across the interface, 6% over six seconds, at constant speed with an
-> ease at both ends. Perspective stays flat — no tilt, no 3D rotation, no parallax
-> between UI layers. The interface is crisp and unchanged throughout.
-
-### Shot 3 — Departments (6 s)
-
-> Two product captures in sequence. The first — laboratory reception — drifts slowly
-> upward 4% over three seconds; a soft 12-frame dissolve lands on a finance screen
-> drifting 4% the other way. Same dark field, same border and shadow, same flat
-> perspective. Dissolve only: no whip, no glitch, no zoom blur.
-
-### Shot 4 — Platform (5 s)
-
-> A composed editorial frame: headline in a high-contrast serif at left, a product
-> capture at right on a dark forest field. Push in 6% over five seconds, easing to a
-> full stop at the end. The lime italic phrase keeps its exact colour. Nothing in the
-> interface moves or animates; no element pops in.
-
-### Shot 5 — Principle (5 s)
-
-> A printed-feeling ivory card with a linen grain texture, a large serif quote and a
-> clay rule. Nearly static: a 3% push and a two-pixel settle. The type block is revealed
-> by a soft vertical mask in the first 400 ms, as if a sheet were being lifted. Warm
-> light, no vignette, no dust motes.
-
-### Shot 6 — Live (4 s)
-
-> The end card on deep forest green: centred logo, "Telemex is live.", two availability
-> rows, a lime pill containing telemex.com.ng. The logo settles two pixels downward
-> and stops. The rows fade up at 60% and the pill arrives last. Hold completely still
-> for the final 1.5 s. No glow pulse, no sparkle, no confetti.
-
-**Transitions:** cuts inside beats 2–3, soft 12–16 frame dissolves between beats 1→2,
-3→4, 4→5. Beat 5→6 is a cut to black for 4 frames, then the end card. Never cross-fade
-text over text.
-
----
-
-## 8. Master prompt — single block
-
-Paste this when the agent needs one self-contained instruction. Attach, or point it at,
-the six frames and the five screenshots listed in §4.
-
-```
-Create a 30-second premium launch film for Telemex, a modular hospital management
-information system (HMIS) for hospitals and laboratories in Nigeria. The product is
-going live today.
-
-Visual language: editorial and restrained. Deep forest green (#0C2A25) fields, warm
-ivory paper (#F6F3EA), one lime accent (#D9FF6B), clay (#E4593A) only as a rule. A
-high-contrast serif (Fraunces) for headlines, a neutral grotesque (Instrument Sans) for
-text. Paper-grain texture at 5%. Hairline rules. Generous negative space. Think a
-well-printed hospital annual report, not a SaaS ad.
-
-Structure, 30 seconds:
-1. 0–4 s  Title card: "One record. Every care team." Slow 3% push-in.
-2. 4–10 s Real front-desk dashboard capture on a dark field; slow lateral drift. No VO
-   sync to UI, no invented widgets.
-3. 10–16 s Laboratory reception capture, then a soft dissolve to a finance capture.
-4. 16–21 s Composed platform frame: "The record moves with the patient." Push in and stop.
-5. 21–26 s Ivory quote card: "A hospital does not run on paperwork. It runs on the same
-   record, everywhere." Macro push, type revealed by a soft mask.
-6. 26–30 s End card: "Telemex is live." with "Hospital — available now", "Laboratory —
-   available now" and a lime pill reading telemex.com.ng. Hold still.
-
-Motion: long eases, 700–1200 ms, cubic-bezier(0.16,1,0.3,1). No bounce, no snap, no
-whip pans, no glitch, no parallax between UI layers, no camera shake. Cuts inside
-sequences, short dissolves between sequences.
-
-Audio: sparse, warm, modern; 90–95 BPM; sub pulse, muted marimba or felt piano, soft
-paper and UI ticks, no vocals, no drums until 0:16. Mix to −14 LUFS. Voice over: low,
-calm, unhurried, no hype.
-
-Hard rules: all on-screen text comes from the supplied frames or is typeset with the
-supplied fonts — never generate lettering. All product UI comes from the supplied real
-captures — never invent screens, numbers, patient rows or charts. Never show stock
-clinicians, patients, stethoscopes, red crosses or heartbeat graphics. Never claim
-"full HMIS", "all-in-one", compliance certifications, or modules we have not shipped.
-Deliver 16:9 3840×2160 30 fps, a 9:16 cutdown, a 15 s cut, and four stills.
-```
-
----
-
-## 9. Audio brief
-
-- **Music:** minimal, human, slightly melancholic, resolving. Felt piano or muted
-  marimba, low strings pad, soft sub. 90–95 BPM but no audible kit until 0:16; from
-  0:16 a single soft kick every two bars, nothing busier.
-- **Structure:** 0:00 sub + air → 0:04 four ticks on the four sentences → 0:10 texture
-  and a rising pad → 0:16 open, one warm chord → 0:21 strip to a sustained tone →
-  0:26 resolve with a soft low impact under "live" → tail to silence by 0:29.5.
-- **Sound design:** paper lift on the quote card, one quiet UI tick as each dashboard
-  lands, no whooshes except a 300 ms air movement into beat 6.
-- **VO:** close, dry, 3–5 cm from the mic, minimal reverb, de-essed. −16 LUFS dialogue
-  under −20 LUFS music; duck music 3 dB under speech.
-- **Mix:** −14 LUFS integrated, true peak −1 dBTP, mono-compatible, no audible edit
-  points. Check on a phone speaker at 60% before delivery.
-
----
-
-## 10. Cuts and adaptations
-
-**15 s cut** — keep the hook (2 s), the front-desk drift (4 s), the platform frame (5 s),
-end card (4 s). Drop the departments and quote beats. VO becomes:
-
-> One record, everywhere it is needed — chart, order, result, invoice. Telemex is live.
-> One record. Every care team.
-
-**9:16 vertical** — use `05-hook-9x16.png` and `06-live-9x16.png`. Product shots go
-inside a 16:10 card with 64 px side margins; do not crop the UI mid-column. Keep the
-top 12% and bottom 22% clear of text. Captions burned in, one line at a time, above
-the CTA. Rebuild the push-ins for the narrower frame rather than cropping the 16:9.
-
-**1:1 square** — `07-keyart-1x1.png` as the end card. 15 s. Same VO as the vertical.
-
-**Stills** — export from `assets/frames/4k/`: hook, quote, end card, key art. No overlays,
-no added text.
-
----
-
-## 11. QC before delivery
-
-- [ ] Every frame of UI traces back to a real capture; nothing invented.
-- [ ] No text rendered by the model; no misspelling of "Telemex".
-- [ ] End card shows "Hospital — available now" and "Laboratory — available now" only.
-- [ ] No claim outside §2; no compliance badges; no invented numbers.
-- [ ] Logo is unmodified, clear space ≥ its own height, lime centre intact.
-- [ ] URL legible for at least 2 s; end card completely still for the last 1.5 s.
-- [ ] Black is #0C2A25; paper is #F6F3EA; no pure white or pure black anywhere.
-- [ ] Type is Fraunces / Instrument Sans — no substituted fonts.
-- [ ] Loudness −14 LUFS, peaks under −1 dBTP, no clipping on phone speakers.
-- [ ] 30 s master, 15 s cut, 9:16 and 1:1 exported, captions included.
+`CAPTURE.md` documents the recording itself: the tenant, the fixtures, the
+pointer overlay, and the two product fixes the take depends on.

@@ -292,6 +292,83 @@ frames["08-lower-third"] = page({
   body: `<div class="chip"><span class="dot"></span><b>Telemex</b><span>·</span><span style="opacity:.9">Live now</span></div>`,
 });
 
+/* ------------------------------------------------ motion mattes: 16:9 / 9:16 / 1:1 */
+// The screen recording is 1512×945 (16:10). It is fitted by height and matted,
+// never cropped, so no product UI is ever cut off. These plates are the matte
+// the editor lays the motion clips onto.
+const matteCss = (w, h, top, vh) => `
+  .halo{position:absolute;inset:0;
+    background:radial-gradient(${w}px ${h * 0.7}px at 50% ${top + vh / 2}px, rgba(47,106,96,.30), transparent 70%)}
+  .edge{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.10)}
+  .edge.t{top:${top}px}.edge.b{top:${top + vh}px}
+  .brand{position:absolute;left:0;right:0;display:flex;justify-content:center;opacity:.55}
+  .wm{position:absolute;opacity:.045}`;
+
+frames["bg-16x9"] = page({
+  w: 1920,
+  h: 1080,
+  cls: "dark",
+  css: matteCss(1920, 1080, 0, 1080) + `
+  .side{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.10)}
+  .side.l{left:96px}.side.r{left:1824px}
+  .brand{display:none}`,
+  body: `<div class="grain"></div><span class="halo"></span>
+  <span class="side l"></span><span class="side r"></span>
+  <img class="wm" src="../../assets/logo/telemex-mark-lime.svg" style="width:520px;right:-150px;bottom:-190px">`,
+});
+
+frames["bg-9x16"] = page({
+  w: 1080,
+  h: 1920,
+  cls: "dark",
+  css: matteCss(1080, 1920, 600, 675) + `
+  .brand{bottom:150px}
+  .brand img{width:260px;display:block}`,
+  body: `<div class="grain"></div><span class="halo"></span>
+  <span class="edge t"></span><span class="edge b"></span>
+  <div class="brand"><img src="../../assets/logo/telemex-lockup-light.svg"></div>`,
+});
+
+frames["bg-1x1"] = page({
+  w: 1080,
+  h: 1080,
+  cls: "dark",
+  css: matteCss(1080, 1080, 202, 675) + `
+  .brand{bottom:86px}
+  .brand img{width:230px;display:block}`,
+  body: `<div class="grain"></div><span class="halo"></span>
+  <span class="edge t"></span><span class="edge b"></span>
+  <img class="wm" src="../../assets/logo/telemex-mark-lime.svg" style="width:420px;right:-140px;top:640px">
+  <div class="brand"><img src="../../assets/logo/telemex-lockup-light.svg"></div>`,
+});
+
+/* ------------------------------------------------------------- step plates */
+// One chip per beat, transparent PNG for the editor to lay over live motion.
+const STEPS = [
+  ["01", "Register"],
+  ["02", "Schedule"],
+  ["03", "Consult"],
+  ["04", "Order"],
+  ["05", "Bill"],
+  ["06", "Report"],
+];
+for (const [num, name] of STEPS) {
+  frames[`plate-${num}-${name.toLowerCase()}`] = page({
+    w: 1400,
+    h: 240,
+    transparent: true,
+    css: `.wrap{position:absolute;inset:0;display:flex;align-items:center;padding-left:20px}
+    .chip{display:inline-flex;align-items:center;gap:20px;
+      background:rgba(12,42,37,.92);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+      padding:20px 40px 20px 34px;color:#fffdf7;
+      box-shadow:0 34px 60px -30px rgba(0,0,0,.85)}
+    .n{font-size:17px;font-weight:600;letter-spacing:.26em;color:var(--lime)}
+    .sep{width:1px;height:24px;background:rgba(255,255,255,.22)}
+    .t{font-size:27px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1}`,
+    body: `<div class="wrap"><div class="chip"><span class="n">${num}</span><span class="sep"></span><span class="t">${name}</span></div></div>`,
+  });
+}
+
 /* ------------------------------------------------------------- refs/brand sheet */
 const swatches = [
   ["Paper", "#F6F3EA", "#f6f3ea", true],
@@ -394,42 +471,52 @@ frames["brand-sheet"] = page({
 });
 
 /* --------------------------------------------------------------- refs/storyboard */
+// Twelve bands across 45 s. Every picture is either real recorded motion
+// (a still from the same take) or one of the two typeset cards.
+const STILL = "../../assets/stills";
 const panels = [
-  ["00:00 – 00:04", "Hook", "One record. Every care team.", "../../assets/frames/01-hook-16x9.png"],
-  ["00:04 – 00:10", "The record", "Registration fills the chart. The chart fills the order.", `${SCREENS}/front-desk-dashboard.webp`],
-  ["00:10 – 00:16", "Departments", "Nothing is re-typed between them.", `${SCREENS}/lab-dashboard-reception.webp`],
-  ["00:16 – 00:21", "The platform", "The record moves with the patient.", "../../assets/frames/02-product-16x9.png"],
-  ["00:21 – 00:26", "Principle", "It runs on the same record, everywhere.", "../../assets/frames/03-quote-16x9.png"],
-  ["00:26 – 00:30", "Live", "Telemex is live.", "../../assets/frames/04-live-16x9.png"],
+  ["00:00–00:04", "01 Register", "One form. The chart starts here.", `${STILL}/01-register-patient.jpg`],
+  ["00:04–00:08", "02 Schedule", "The calendar already knows the clinic.", `${STILL}/06-schedule-event.jpg`],
+  ["00:08–00:12", "03 Consult", "The chart arrives with the patient.", `${STILL}/09-consultation-space.jpg`],
+  ["00:12–00:17", "Diagnosis", "Findings, diagnosis, plan — one tab.", `${STILL}/12-diagnosis.jpg`],
+  ["00:17–00:21", "Investigation", "The order is written once.", `${STILL}/15-investigation-sent.jpg`],
+  ["00:21–00:25", "04 Order", "Front desk raises it. The lab receives it.", `${STILL}/17-lab-order.jpg`],
+  ["00:25–00:29", "05 Bill", "One bill. Nothing re-typed.", `${STILL}/23-cashier-bill.jpg`],
+  ["00:29–00:33", "Results", "Entered, verified, released.", `${STILL}/29-result-entry-mp.jpg`],
+  ["00:33–00:37", "Release", "The report is signed and out.", `${STILL}/32-results-released.jpg`],
+  ["00:37–00:41", "06 Report", "The doctor reads the released report.", `${STILL}/33-doctor-lab-results.jpg`],
+  ["00:41–00:42.4", "Pause", "A hospital runs on the same record.", "../../assets/frames/03-quote-16x9.png"],
+  ["00:42.4–00:45", "Live", "Telemex is live.", "../../assets/frames/04-live-16x9.png"],
 ];
 
 frames["storyboard"] = page({
   w: 1920,
   h: 1080,
   cls: "paper",
-  css: `.pad{position:absolute;inset:0;padding:56px 64px;display:flex;flex-direction:column}
-  .hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
-  .hd h2{font-size:40px}
-  .hd p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(16,28,26,.45)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1}
-  .p{display:flex;flex-direction:column}
-  .shot{position:relative;border-radius:10px;overflow:hidden;background:var(--forest);border:1px solid rgba(16,28,26,.12);aspect-ratio:16/9}
+  css: `.pad{position:absolute;inset:0;padding:46px 54px 40px;display:flex;flex-direction:column}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+  .hd h2{font-size:38px}
+  .hd p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(16,28,26,.45);text-align:right;line-height:1.9}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px;flex:1}
+  .p{display:flex;flex-direction:column;min-width:0}
+  .shot{position:relative;border-radius:8px;overflow:hidden;background:var(--forest);border:1px solid rgba(16,28,26,.12);aspect-ratio:16/9}
   .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(16,28,26,.45)}
-  .cap{font-size:15.5px;margin-top:4px;color:var(--ink)}
-  .num{position:absolute;left:10px;top:10px;z-index:2;background:rgba(12,42,37,.86);color:var(--lime);font-size:11px;letter-spacing:.18em;padding:5px 9px;border-radius:4px}`,
+  .meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(16,28,26,.45);white-space:nowrap}
+  .meta b{font-weight:600;color:rgba(16,28,26,.7)}
+  .cap{font-size:13.5px;line-height:1.25;margin-top:3px;color:var(--ink)}
+  .num{position:absolute;left:8px;top:8px;z-index:2;background:rgba(12,42,37,.86);color:var(--lime);font-size:10px;letter-spacing:.16em;padding:4px 7px;border-radius:4px}`,
   body: `<div class="grain"></div>
   <div class="pad" style="background:var(--paper)">
     <div class="hd">
-      <div style="display:flex;align-items:center;gap:20px">${lockDark(24)}<span style="width:1px;height:30px;background:rgba(16,28,26,.18)"></span><h2 class="disp">Launch film · 30 seconds</h2></div>
-      <p>16:9 master · 9:16 cutdown · 30 fps</p>
+      <div style="display:flex;align-items:center;gap:18px">${lockDark(24)}<span style="width:1px;height:30px;background:rgba(16,28,26,.18)"></span><h2 class="disp">Launch film · 45 seconds</h2></div>
+      <p>Six handovers, one continuous take<br>1920×1080 · 30 fps · picture lock</p>
     </div>
     <div class="grid">
       ${panels
         .map(
           ([tc, beat, cap, src], i) => `<div class="p">
-        <div class="shot"><span class="num">0${i + 1}</span><img src="${src}"></div>
-        <div class="meta"><span>${tc}</span><span>${beat}</span></div>
+        <div class="shot"><span class="num">${String(i + 1).padStart(2, "0")}</span><img src="${src}"></div>
+        <div class="meta"><b>${tc}</b><span>${beat}</span></div>
         <div class="cap">${cap}</div>
       </div>`
         )
@@ -437,7 +524,6 @@ frames["storyboard"] = page({
     </div>
   </div>`,
 });
-
 
 /* ------------------------------------------------------- transparent logo PNGs */
 const logoExports = {

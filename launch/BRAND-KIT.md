@@ -74,6 +74,25 @@ Fraunces. Italic carries the emotional half of a line — one phrase, not a whol
 - A cut is better than a clever transition. The film should feel edited by a person
   with a scalpel, not generated.
 
+## Product footage
+
+The launch film is built from one continuous recording of the real product
+(`CAPTURE.md`). The footage sets its own rules:
+
+- **Fit, never crop.** The recording is 1512×945; the film is 16:9. The screen is
+  fitted by height onto the forest matte — 96 px side bars at 1920×1080 — so no
+  part of the interface is ever cut away. For 9:16 and 1:1 the screen sits in a
+  band with the wordmark below and clear space above.
+- **Punch-ins stop at 105 %,** and never crop the app's own chrome out of frame.
+- **Never retime.** The pointer and the typing are human-speed on purpose. Speeding
+  them up, reversing them or freezing a frame reads as fake immediately.
+- **Overlays are chips, not captions.** One step plate (`assets/plates/`) per beat,
+  bottom-left, 700 px wide at 1080p, on screen for the first ~2 s. No other type
+  sits over product UI.
+- **Matte is `#0C2A25`,** file `assets/frames/bg-16x9.png` (with `bg-9x16.png` and
+  `bg-1x1.png`). Never pure black.
+- **30 fps, hard cuts.** No dissolves between product shots, no motion blur.
+
 ## Voice
 
 - Short declaratives. One idea per sentence. No exclamation marks.
@@ -98,6 +117,10 @@ microbiology, HIPAA/SOC 2/ISO/CLIA, or any number we have not published.
 | Fonts (OFL) | `assets/fonts/` |
 | Frames 1080p | `assets/frames/` |
 | Frames 4K | `assets/frames/4k/` |
-| Product captures | `assets/screens/` |
+| Matte plates | `assets/frames/bg-16x9.png`, `bg-9x16.png`, `bg-1x1.png` |
+| Product captures (stills) | `assets/screens/`, `assets/stills/` |
+| Motion clips + locked cuts | `assets/motion/` |
+| Step plates | `assets/plates/` |
 | Brand sheet, storyboard | `assets/refs/` |
 | Generator | `build/build-frames.mjs`, `build/render.sh`, `build/make-logo.py` |
+| Capture harness | `build/capture/`, `CAPTURE.md` |
