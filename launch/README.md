@@ -62,6 +62,12 @@ There are two 45 s masters, and they are for different rooms:
 Both are silent, both are 45.0 s, and both use only footage from the same take.
 `VIDEO-PROMPT.md` §9 documents the hybrid shot for shot.
 
+The scored hybrid — the same picture with the §7 voice-over and a bed under it —
+is `assets/delivery/telemex-45s-hybrid-16x9.mp4`: 1920×1080, 30 fps, 45.0 s,
+AAC 256 kb/s, −14 LUFS, −1 dBTP. The picture is stream-copied from the silent
+master, so `assets/motion/assembly/` stays the reference cut and can be re-mixed
+without touching the edit.
+
 The frames are finished artwork, not placeholders: they can go straight out as
 stills, thumbnails and end cards.
 
@@ -76,7 +82,16 @@ single take, so the assets cannot drift from the brand or from each other.
 ./build/capture/run.sh            # re-record the whole take (needs the servers)
 node build/motion/render.mjs      # the 3 rendered scenes (Playwright + Chrome)
 node build/motion/assemble.mjs    # hybrid 45 s master + contact sheet
+
+python3 -m venv build/tmp/venv && build/tmp/venv/bin/pip install edge-tts numpy
+build/tmp/venv/bin/python build/film/vo.py     # the §7 read, one file per line
+build/tmp/venv/bin/python build/film/music.py  # the bed
+build/tmp/venv/bin/python build/film/mix.py    # mix, master, mux the scored film
 ```
+
+The voice is `en-NG-EzinneNeural` at −18% (about 143 wpm); change `VOICE` or
+`RATE` at the top of `build/film/vo.py` to re-read it. Line placement against
+the hybrid beats lives in `PLAN` in `build/film/mix.py`.
 
 Requires Node, headless Chrome (`google-chrome`) and `ffmpeg`. `CAPTURE.md` has
 the server commands and the tenant details. `build/make-logo.py` regenerates the
