@@ -57,7 +57,7 @@ There are two 45 s masters, and they are for different rooms:
 | Cut | File | Use |
 |---|---|---|
 | Capture | `telemex-45s-16x9.mp4` | evidence — demos, press, the sales deck. Six beats, unbroken product motion, step plates. |
-| Hybrid | `telemex-45s-hybrid-16x9.mp4` | the ad — paid social, homepage hero, the launch post. Kinetic hook, a card montage built from real UI crops, end card. |
+| Hybrid | `telemex-45s-hybrid-16x9.mp4` | the ad — paid social, homepage hero, the launch post. Kinetic hook, a card montage built from real UI crops, end card. **16:9 only.** |
 
 Both are silent, both are 45.0 s, and both use only footage from the same take.
 `VIDEO-PROMPT.md` §9 documents the hybrid shot for shot.

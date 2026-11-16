@@ -269,6 +269,11 @@ Why two masters: the §5 cut is evidence, this one is an ad. Use the hybrid for
 paid social, the homepage hero and the launch post; keep the §5 cut for demos,
 press and the sales deck, where uninterrupted product motion is the point.
 
+**This master is 16:9 only.** The vertical and square deliverables stay with the
+§5 capture cut, whose clips are already composed for those frames. Building a
+vertical hybrid means re-laying-out the three rendered scenes at 1080×1920 —
+a new layout, not a crop — and has deliberately not been done.
+
 | Time | Beat | Source | Device |
 |---|---|---|---|
 | 00:00–04.2 | Hook | `motion/hook.mp4` | rendered — one patient / six handovers / one record, step rail |
