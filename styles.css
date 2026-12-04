@@ -1259,6 +1259,8 @@ body::after { opacity: 0.012; }
 .control-band .demo-close { padding-block:60px; }
 [data-clip] { clip-path:none; }
 .site-head .head-in { position:relative; z-index:801; }
+.nav-overlay { justify-content: flex-start; overflow-y: auto; }
+.nav-overlay a { font-size: clamp(24px, 6vw, 38px); padding: 8px 0; }
 @media(max-width:900px) {
  .visit { grid-template-columns:1fr; gap:36px; padding-block:125px 40px; }
  .visit-file { max-width:620px; width:100%; }
