@@ -1261,6 +1261,39 @@ body::after { opacity: 0.012; }
 .site-head .head-in { position:relative; z-index:801; }
 .nav-overlay { justify-content: flex-start; overflow-y: auto; }
 .nav-overlay a { font-size: clamp(24px, 6vw, 38px); padding: 8px 0; }
+
+/* Shared treatment for the platform, package and company pages. */
+.phero { background: #fcfbf6; padding-top: 150px; }
+.phero::before, .panel::before, .cta-band::before { display: none; }
+.phero-grid { gap: clamp(32px, 6vw, 90px); }
+.phero h1 { letter-spacing: -.04em; }
+.phero .hero-visual { padding: 36px; background: #245749; border-radius: 18px; }
+.phero .hero-visual .glow { display: none; }
+.phero .shot { border: 0; box-shadow: 6px 6px #b9cdaf; }
+.phero .shot-float { position: relative; right: auto; bottom: auto; width: auto; margin: 16px 0 0 auto; padding: 16px 20px; max-width: 300px; background: #fffdf5; color: var(--forest); border-radius: 4px; box-shadow: none; }
+.phero .shot-float small, .phero .shot-float p { color: #52665c; }
+.phero .shot-float strong { font-family: var(--font-sans); font-size: 16px; font-weight: 600; }
+.phero .shot-float .bar { display: none; }
+.panel, .role-panel__grid div, .gov-cell, .audit, .matrix { border-radius: 8px; }
+.role-tabs { gap: 8px; }
+.role-tab { border: 0; border-radius: 6px; padding: 18px; background: #f2f4ec; }
+.role-tab:last-child { border: 0; }
+.role-tab[aria-selected="true"] { background: #dceadd; padding-left: 18px; }
+.role-tab strong { font-family: var(--font-sans); font-size: 17px; font-weight: 600; }
+.role-panel__grid div { background: #f1f4ec; }
+.role-panel__grid strong, .feature-list strong { font-size: 16px; }
+.role-panel__grid small, .feature-list small, .timeline p, .gov-cell p { font-size: 15px; }
+.gov-grid { gap: 12px; border: 0; background: transparent; }
+.gov-cell { background: #21463b; }
+.gov-cell span, .pillar__num { display: none; }
+.gov-cell h3 { margin-top: 0; }
+.timeline h3 { font-size: 24px; }
+.cta-band { background: var(--forest); }
+@media (max-width: 760px) {
+  .phero { padding-top: 115px; }
+  .phero .hero-visual { padding: 20px; }
+  .role-tabs { grid-auto-flow: column; grid-auto-columns: max-content; }
+}
 @media(max-width:900px) {
  .visit { grid-template-columns:1fr; gap:36px; padding-block:125px 40px; }
  .visit-file { max-width:620px; width:100%; }
