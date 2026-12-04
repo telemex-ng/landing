@@ -51,8 +51,8 @@
         </a>
         <nav class="nav" aria-label="Primary">
           <a href="platform.html">Platform</a>
-          <a href="packages.html">Packages</a>
-          <a href="solutions.html">Solutions</a>
+          <a href="packages.html#hospital">For hospitals</a> <a href="packages.html#laboratory">For laboratories</a>
+          <a href="solutions.html">Workspaces</a>
           <a href="governance.html">Governance</a>
           <a href="about.html">Company</a>
         </nav>
@@ -66,8 +66,8 @@
       </div>
       <div class="nav-overlay" id="nav-overlay">
         <a href="platform.html">Platform</a>
-        <a href="packages.html">Packages</a>
-        <a href="solutions.html">Solutions</a>
+        <a href="packages.html#hospital">For hospitals</a> <a href="packages.html#laboratory">For laboratories</a>
+        <a href="solutions.html">Workspaces</a>
         <a href="governance.html">Governance</a>
         <a href="about.html">Company</a>
         <a href="contact.html">Contact</a>
@@ -76,364 +76,26 @@
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero">
-        <div class="shell hero-grid">
-          <div class="hero-copy">
-            <p class="kicker">The modular HMIS for hospitals and laboratories</p>
-            <h1 data-split>One record.<br />Every <em class="em-i">care team.</em></h1>
-            <p class="lede">Outpatient care, laboratory, finance and reporting working from the same patient record, so no department re-types what another already knows.</p>
-            <div class="hero-actions">
-              <a class="btn btn--lime" href="packages.html">Explore the packages <span class="arw" aria-hidden="true">↗</span></a>
-              <a class="btn btn--ghost" href="contact.html">Book a demo</a>
-            </div>
-            <ul class="hero-facts">
-              <li><span class="dot-live" aria-hidden="true"></span>Hospital available now</li>
-              <li><span class="dot-live" aria-hidden="true"></span>Laboratory available now</li>
-              <li><span class="dot-soon" aria-hidden="true"></span>More modules coming soon</li>
-            </ul>
-          </div>
-
-          <div class="hero-visual">
-            <span class="glow" aria-hidden="true"></span>
-            <div class="shot shot--tilt shot--img" data-parallax="0.04">
-              <img class="shot__img" src="assets/screens/admin-dashboard.webp" width="1512" height="945" alt="Telemex admin dashboard showing today's visits, patients waiting, patients in care and facility metrics" decoding="async" />
-            </div>
-            <div class="shot-float" data-parallax="-0.03">
-              <small>Shared history</small>
-              <strong>Nothing is asked twice.</strong>
-              <p>Registration, laboratory, pharmacy and billing read from the same chart.</p>
-              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <p class="shot__caption"><span>Product screenshot · demo data</span><span>White-label by design</span></p>
-          </div>
+    <main id="main" class="care-home">
+      <section class="visit shell">
+        <div class="visit-copy"><p class="eyeline">Hospital &amp; laboratory software</p>
+          <h1>One record.<br>Every <em>care team.</em></h1>
+          <p>From the front desk to the laboratory, each team picks up where the last one left off.</p>
+          <a class="btn" href="contact.html">Book a walkthrough <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#workspaces">Explore the workspaces ↓</a>
         </div>
+        <div class="visit-file"><div class="file-tab">Patient record</div><div class="file-body">
+          <div class="file-meta"><span>Outpatient encounter</span><span>Demo · OP/024</span></div>
+          <h2>Visit history</h2>
+          <div class="entries"><details name="encounter" open><summary><time>09:12</time><span><small>Reception</small><strong>Visit opened</strong></span></summary><p>The front desk matches the patient to their chart and adds the visit to the clinic queue.</p></details><details name="encounter" ><summary><time>09:28</time><span><small>Consultation</small><strong>Test requested</strong></span></summary><p>The clinician signs the encounter and sends a full blood count request to the laboratory.</p></details><details name="encounter" ><summary><time>09:44</time><span><small>Laboratory</small><strong>Specimen received</strong></span></summary><p>The laboratory logs the sample against the original request and sends it to the bench.</p></details><details name="encounter" ><summary><time>10:16</time><span><small>Reporting</small><strong>Result verified</strong></span></summary><p>A reviewer signs the result. The released report returns to the patient’s chart.</p></details><details name="encounter" ><summary><time>10:30</time><span><small>Finance</small><strong>Invoice issued</strong></span></summary><p>The cashier can trace the billed service back to the encounter and record the payment.</p></details></div></div></div>
       </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span class="marquee__item">One patient record</span>
-          <span class="marquee__item">Outpatient care</span>
-          <span class="marquee__item">Laboratory</span>
-          <span class="marquee__item">Finance and billing</span>
-          <span class="marquee__item">White-label deployment</span>
-          <span class="marquee__item">Append-only audit</span>
-          <span class="marquee__item">Hospital available now</span>
-          <span class="marquee__item">Laboratory available now</span>
-          <span class="marquee__item">One patient record</span>
-          <span class="marquee__item">Outpatient care</span>
-          <span class="marquee__item">Laboratory</span>
-          <span class="marquee__item">Finance and billing</span>
-          <span class="marquee__item">White-label deployment</span>
-          <span class="marquee__item">Append-only audit</span>
-          <span class="marquee__item">Hospital available now</span>
-          <span class="marquee__item">Laboratory available now</span>
-        </div>
-      </div>
-
-      <section class="sec sec--paper">
-        <div class="shell">
-          <div class="sec-head">
-            <div>
-              <p class="kicker">What the platform shares</p>
-              <h2 data-split>Not another module.<br />The <em class="em-i">operating layer.</em></h2>
-            </div>
-            <p class="lede" data-reveal>Telemex started with the encounter. It now connects the departments around it: outpatient care, laboratory, pharmacy, finance and reporting, all on one record and one audit trail.</p>
-          </div>
-
-          <div class="pillars">
-            <article class="pillar" data-reveal style="--d: 0">
-              <span class="pillar__num">01</span>
-              <span class="pillar__icon" aria-hidden="true">◫</span>
-              <h3>The clinical core</h3>
-              <p>History, examination, coded diagnosis, orders and the longitudinal chart, documented inside the consultation rather than after it.</p>
-              <a class="arrow-link" href="platform.html">See the clinical record <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="pillar" data-reveal style="--d: 1">
-              <span class="pillar__num">02</span>
-              <span class="pillar__icon" aria-hidden="true">⌁</span>
-              <h3>Departments that talk</h3>
-              <p>Laboratory requests, specimen tracking and verification. Dispensing and inventory. Invoices and reconciliation. One patient throughout.</p>
-              <a class="arrow-link" href="solutions.html">See the department views <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="pillar" data-reveal style="--d: 2">
-              <span class="pillar__num">03</span>
-              <span class="pillar__icon" aria-hidden="true">◇</span>
-              <h3>Packages, not rebuilds</h3>
-              <p>Start with Hospital or Laboratory. Add modules as the operating model changes, without replacing the record or the financial history.</p>
-              <a class="arrow-link" href="packages.html">See the packages <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec sec--mist">
-        <div class="shell">
-          <div class="sec-head">
-            <div>
-              <p class="kicker">Inside the platform</p>
-              <h2 data-split>The record moves<br /><em class="em-i">with the patient.</em></h2>
-            </div>
-            <p class="lede" data-reveal>Registration fills the chart. The chart fills the order. The order fills the result, the prescription and the invoice. Nothing is copied between them.</p>
-          </div>
-
-          <div class="stack">
-            <article class="stack-card">
-              <div>
-                <p class="kicker">Outpatient</p>
-                <h3>The encounter, documented once.</h3>
-                <p class="lede">Scheduling, queue, nursing pre-consult and the consultation itself sit in one workspace, with the patient’s history already open.</p>
-                <ul class="stack-list">
-                  <li><b>Queue to chart</b>: the patient arrives and the record is already there.</li>
-                  <li><b>Coded decisions</b>: diagnosis, medication and investigation choices recorded as data.</li>
-                  <li><b>Open orders</b>: laboratory, prescription and referral leaving the room attached to the patient.</li>
-                </ul>
-              </div>
-              <div class="panel panel--plain" data-reveal>
-                <div class="ui">
-                  <div class="ui-bar"><span class="ui-brand"><b>+</b> Outpatient</span><span class="ui-status">Clinic 2</span></div>
-                  <div class="ui-body">
-                    <div class="ui-head"><div><small>Consultation</small><strong>Jared K. · 34</strong></div><span class="ui-date">10:30</span></div>
-                    <div class="ui-table">
-                      <div class="ui-row head"><span>Section</span><span>Status</span><span></span><span></span></div>
-                      <div class="ui-row"><span><b>History</b><small>2 weeks of exertional chest pain</small></span><span>Complete</span><span></span><span class="ui-tag">Signed</span></div>
-                      <div class="ui-row"><span><b>Examination</b><small>Vitals recorded by nursing</small></span><span>Complete</span><span></span><span class="ui-tag">Signed</span></div>
-                      <div class="ui-row"><span><b>Assessment</b><small>I20.9 · angina, unspecified</small></span><span>Coded</span><span></span><span class="ui-tag">ICD-10</span></div>
-                      <div class="ui-row"><span><b>Plan</b><small>CBC, ECG, aspirin 75mg</small></span><span>2 orders</span><span></span><span class="ui-tag warn">Open</span></div>
-                    </div>
-                    <div class="ui-foot"><span>Chart continues after the visit</span><span>Draft</span></div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="stack-card">
-              <div>
-                <p class="kicker">Laboratory</p>
-                <h3>From request to released result.</h3>
-                <p class="lede">The request arrives with the patient already attached. Specimens are tracked, results verified, and the report goes back to the same record.</p>
-                <ul class="stack-list">
-                  <li><b>Requests</b>: received, accepted and worked without re-entry.</li>
-                  <li><b>Specimens</b>: container, collection and processing state.</li>
-                  <li><b>Verification</b>: a named sign-off before anything is released.</li>
-                </ul>
-              </div>
-              <div class="panel panel--plain" data-reveal>
-                <div class="ui">
-                  <div class="ui-bar"><span class="ui-brand"><b>+</b> Laboratory</span><span class="ui-status">Bench 1</span></div>
-                  <div class="ui-body">
-                    <div class="ui-head"><div><small>Worklist</small><strong>Awaiting verification</strong></div><span class="ui-date">08 open</span></div>
-                    <div class="ui-table">
-                      <div class="ui-row head"><span>Patient / test</span><span>Specimen</span><span>Stage</span><span></span></div>
-                      <div class="ui-row"><span><b>Olivia N.</b><small>Full blood count</small></span><span>EDTA · 08:14</span><span>Verify</span><span class="ui-tag warn">Priority</span></div>
-                      <div class="ui-row"><span><b>Musa T.</b><small>Malaria parasite</small></span><span>EDTA · 08:22</span><span>Processing</span><span class="ui-tag mute">Bench 2</span></div>
-                      <div class="ui-row"><span><b>Grace O.</b><small>Liver function</small></span><span>Serum · 08:31</span><span>Collected</span><span class="ui-tag mute">Queued</span></div>
-                      <div class="ui-row"><span><b>Peter A.</b><small>Urinalysis</small></span><span>Urine · 08:40</span><span>Released</span><span class="ui-tag">Reported</span></div>
-                    </div>
-                    <div class="ui-foot"><span>Result linked to the patient record</span><span>One-way draft</span></div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="stack-card">
-              <div>
-                <p class="kicker">Finance</p>
-                <h3>Money follows the same record.</h3>
-                <p class="lede">Services delivered in the clinic and the laboratory become invoice lines without a second data entry pass, and every adjustment stays attributable.</p>
-                <ul class="stack-list">
-                  <li><b>Service catalogue</b>: priced once, used everywhere.</li>
-                  <li><b>Invoices and receipts</b>: issued against real encounters and orders.</li>
-                  <li><b>Reconciliation</b>: refunds and adjustments leave a trail.</li>
-                </ul>
-                <a class="arrow-link" href="governance.html" style="margin-top: 26px; color: var(--lime)">How the audit works <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="panel panel--plain" data-reveal>
-                <div class="ui">
-                  <div class="ui-bar"><span class="ui-brand"><b>+</b> Finance</span><span class="ui-status">Day close</span></div>
-                  <div class="ui-body">
-                    <div class="ui-head"><div><small>Reconciliation</small><strong>16 September</strong></div><span class="ui-date">Open</span></div>
-                    <div class="ui-tiles">
-                      <div class="ui-tile"><small>Invoiced</small><strong>₦412k</strong><em>today</em></div>
-                      <div class="ui-tile"><small>Collected</small><strong>₦361k</strong><em>88%</em></div>
-                      <div class="ui-tile"><small>Refunds</small><strong>₦4.2k</strong><em>2 lines</em></div>
-                      <div class="ui-tile"><small>Open</small><strong>07</strong><em>to review</em></div>
-                    </div>
-                    <div class="ui-spark" aria-hidden="true">
-                      <i style="height: 32%"></i><i style="height: 44%"></i><i style="height: 38%"></i><i style="height: 56%"></i><i style="height: 62%"></i><i style="height: 74%"></i><i style="height: 68%"></i><i style="height: 82%"></i><i style="height: 76%"></i><i style="height: 92%"></i><i style="height: 86%"></i><i style="height: 96%"></i>
-                    </div>
-                    <div class="ui-foot"><span>Invoice lines generated from encounters</span><span>Closed 18:02</span></div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="rail-wrap" aria-labelledby="journey-title">
-        <div class="rail-pin">
-          <div class="rail-head">
-            <p class="kicker">One patient, six handovers</p>
-            <h2 id="journey-title" data-split>A single path through<br />the <em class="em-i">whole hospital.</em></h2>
-          </div>
-          <div class="rail-track">
-            <article class="rail-card">
-              <div class="rail-step"><span>01</span><span>Front desk</span></div>
-              <h3>Register</h3>
-              <p>Identity is matched to one record before anything else is asked.</p>
-              <div class="rail-visual" aria-hidden="true"><i class="on" style="height: 40%"></i><i style="height: 55%"></i><i style="height: 48%"></i><i style="height: 70%"></i><i style="height: 62%"></i><i style="height: 84%"></i></div>
-            </article>
-            <article class="rail-card">
-              <div class="rail-step"><span>02</span><span>Clinic</span></div>
-              <h3>Schedule</h3>
-              <p>Appointments, queues and clinic sessions share the same calendar of work.</p>
-              <div class="rail-visual" aria-hidden="true"><i style="height: 30%"></i><i class="on" style="height: 52%"></i><i style="height: 46%"></i><i style="height: 66%"></i><i style="height: 58%"></i><i style="height: 78%"></i></div>
-            </article>
-            <article class="rail-card">
-              <div class="rail-step"><span>03</span><span>Consultation</span></div>
-              <h3>Consult</h3>
-              <p>The chart opens with history, medications, allergies and alerts already there.</p>
-              <div class="rail-visual" aria-hidden="true"><i style="height: 36%"></i><i style="height: 50%"></i><i class="on" style="height: 68%"></i><i style="height: 64%"></i><i style="height: 80%"></i><i style="height: 88%"></i></div>
-            </article>
-            <article class="rail-card">
-              <div class="rail-step"><span>04</span><span>Departments</span></div>
-              <h3>Order</h3>
-              <p>Laboratory and prescriptions leave the room attached to the patient, not to paper.</p>
-              <div class="rail-visual" aria-hidden="true"><i style="height: 42%"></i><i style="height: 58%"></i><i style="height: 66%"></i><i class="on" style="height: 82%"></i><i style="height: 74%"></i><i style="height: 90%"></i></div>
-            </article>
-            <article class="rail-card">
-              <div class="rail-step"><span>05</span><span>Finance</span></div>
-              <h3>Bill</h3>
-              <p>Invoice lines come from real encounters and orders, with adjustments attributable.</p>
-              <div class="rail-visual" aria-hidden="true"><i style="height: 34%"></i><i style="height: 48%"></i><i style="height: 56%"></i><i style="height: 70%"></i><i class="on" style="height: 86%"></i><i style="height: 94%"></i></div>
-            </article>
-            <article class="rail-card">
-              <div class="rail-step"><span>06</span><span>Release</span></div>
-              <h3>Report</h3>
-              <p>Results and summaries return to the same chart, ready for the next visit.</p>
-              <div class="rail-visual" aria-hidden="true"><i style="height: 38%"></i><i style="height: 52%"></i><i style="height: 60%"></i><i style="height: 72%"></i><i style="height: 84%"></i><i class="on" style="height: 98%"></i></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec sec--sand quote-band">
-        <div class="shell">
-          <figure data-reveal style="margin: 0">
-            <blockquote>A hospital does not run on paperwork. It runs on <em>the same record</em>, everywhere.</blockquote>
-            <figcaption>The Telemex operating principle</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="shell">
-          <div class="sec-head">
-            <div>
-              <p class="kicker">Packages</p>
-              <h2 data-split>Start with the workflow<br />you <em class="em-i">actually need.</em></h2>
-            </div>
-            <p class="lede" data-reveal>Hospital and Laboratory are available now. Hospital Pharmacy is in development. Each package includes the shared platform and finance.</p>
-          </div>
-
-          <div class="pack-list">
-            <a class="pack-row" href="packages.html">
-              <span class="pack-row__index">01</span>
-              <div>
-                <h3>Hospital</h3>
-                <p class="pack-row__promise">Outpatient care, finance and the shared patient record for hospitals and health systems.</p>
-                <div class="pack-row__meta"><span class="tag tag--live">Available now</span><span class="tag tag--add">Laboratory add-on</span></div>
-              </div>
-              <div class="pack-row__promise" style="margin: 0; padding-top: 6px">Included: shared platform, finance and billing, outpatient care.</div>
-              <span class="pack-go" aria-hidden="true">→</span>
-            </a>
-            <a class="pack-row" href="packages.html">
-              <span class="pack-row__index">02</span>
-              <div>
-                <h3>Laboratory</h3>
-                <p class="pack-row__promise">Requests, specimen tracking, result verification and report delivery for diagnostic teams.</p>
-                <div class="pack-row__meta"><span class="tag tag--live">Available now</span><span class="tag tag--add">Outpatient add-on</span></div>
-              </div>
-              <div class="pack-row__promise" style="margin: 0; padding-top: 6px">Included: shared platform, finance and billing, laboratory.</div>
-              <span class="pack-go" aria-hidden="true">→</span>
-            </a>
-            <a class="pack-row" href="packages.html">
-              <span class="pack-row__index">03</span>
-              <div>
-                <h3>Hospital Pharmacy</h3>
-                <p class="pack-row__promise">A pharmacy-first package for prescription review, dispensing and stock control.</p>
-                <div class="pack-row__meta"><span class="tag tag--soon">Coming soon</span><span class="tag tag--soon">Planned foundation</span></div>
-              </div>
-              <div class="pack-row__promise" style="margin: 0; padding-top: 6px">In development. Not available for live deployment yet.</div>
-              <span class="pack-go" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec sec--dark">
-        <div class="shell">
-          <div class="sec-head">
-            <div>
-              <p class="kicker kicker--light">What is live today</p>
-              <h2 data-split>A working HMIS.<br /><em class="em-i">Not a roadmap.</em></h2>
-            </div>
-            <p class="lede" data-reveal>Two launch packages, six live modules, one record. Everything else is labelled coming soon rather than implied.</p>
-          </div>
-          <div class="stats" data-reveal>
-            <div class="stat-cell"><strong><span data-count="2">2</span></strong><span>launch packages available now</span></div>
-            <div class="stat-cell"><strong><span data-count="6">6</span></strong><span>live modules across care, laboratory and finance</span></div>
-            <div class="stat-cell"><strong><span data-count="1">1</span></strong><span>patient record and one audit trail</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="shell split">
-          <div>
-            <p class="kicker">Governance</p>
-            <h2 data-split>A record your hospital<br />can <em class="em-i">account for.</em></h2>
-            <p class="lede">Every chart action, order, result, dispense, payment and export is designed to leave a clear operational trail, attributable to a person and a moment.</p>
-            <ul class="feature-list">
-              <li><span>01</span><div><strong>Role and ownership controls</strong><small>Admin, clinical, laboratory and pharmacy access enforced by role and assignment.</small></div></li>
-              <li><span>02</span><div><strong>Append-only audit</strong><small>Views, creates, updates, deletes and exports attributable to an actor, section and time.</small></div></li>
-              <li><span>03</span><div><strong>Consent-gated export</strong><small>Patient consent governs sharing, with revocation and expiring access.</small></div></li>
-            </ul>
-            <div class="split__actions"><a class="btn btn--ghost" href="governance.html">Read the governance model <span class="arw" aria-hidden="true">↗</span></a></div>
-          </div>
-          <div data-reveal>
-            <div class="audit">
-              <div class="audit__head"><span>Access history</span><span>Append-only</span></div>
-              <ul>
-                <li><b>Dr. Amina</b><span>Viewed chart · consultation</span><time>09:41</time></li>
-                <li><b>L. Okoro</b><span>Verified result · full blood count</span><time>09:48</time></li>
-                <li><b>S. Bello</b><span>Recorded dispense · amoxicillin</span><time>10:02</time></li>
-                <li><b>Finance</b><span>Issued invoice · INV-2291</span><time>10:14</time></li>
-                <li><b>Admin</b><span>Exported summary · consent verified</span><time>10:31</time></li>
-              </ul>
-            </div>
-            <p class="shot__caption"><span>Illustrative audit view</span><span>Every action attributed</span></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-band">
-        <div class="shell cta-grid">
-          <div>
-            <h2 data-split>See your hospital<br /><em>on Telemex.</em></h2>
-          </div>
-          <div>
-            <p>Show us how patients move through your hospital or laboratory. We’ll map the package that fits, what is live today, and what comes next.</p>
-            <div class="cta-actions">
-              <a class="btn btn--lime" href="contact.html">Book a demo <span class="arw" aria-hidden="true">↗</span></a>
-              <a class="btn" href="packages.html" style="background: transparent; border-color: rgba(255,255,255,.34); color: #fff">See packages</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <aside class="control-band"><div class="shell"><strong>Across every package</strong><span>Role-based access</span><span>Append-only audit history</span><a href="governance.html">Explore governance →</a></div></aside>
+      <section class="workspace-section shell" id="workspaces"><p class="eyeline">Department workspaces</p><h2>A closer look at the work.</h2>
+      <div class="work-list"><details name="workspace" open><summary>Front desk</summary><div class="work-content"><div><h3>Start the visit with the right chart.</h3><p>Match a returning patient, book the appointment and see who is waiting for care.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/front-desk-dashboard.webp" aria-label="Open full-size Front desk screenshot"><img loading="lazy" src="assets/screens/front-desk-dashboard.webp" alt="Front desk dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Laboratory</summary><div class="work-content"><div><h3>Keep the request with the specimen.</h3><p>Follow samples from reception through verification and release the report back to the chart.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/lab-dashboard-reception.webp" aria-label="Open full-size Laboratory screenshot"><img loading="lazy" src="assets/screens/lab-dashboard-reception.webp" alt="Laboratory dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Finance</summary><div class="work-content"><div><h3>Reconcile the services delivered.</h3><p>Review billing and payments against the encounter, with a history of adjustments.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/admin-dashboard-finance.webp" aria-label="Open full-size Finance screenshot"><img loading="lazy" src="assets/screens/admin-dashboard-finance.webp" alt="Finance dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Administration</summary><div class="work-content"><div><h3>See how the facility is running.</h3><p>Review visit volumes, queues and care activity across the facility.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/admin-dashboard.webp" aria-label="Open full-size Administration screenshot"><img loading="lazy" src="assets/screens/admin-dashboard.webp" alt="Administration dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details></div></section>
+      <section class="film"><div class="shell film-layout"><div><p class="eyeline">Inside Telemex</p><h2>Follow a lab order.</h2><p>See the handoff from a clinical request to the laboratory worklist in this 45-second product walkthrough.</p></div><video controls playsinline preload="none" poster="assets/screens/lab-dashboard-reception.webp" aria-label="Telemex product walkthrough"><source src="assets/video/workflow.mp4" type="video/mp4"></video></div></section>
+      <section class="workspace-section shell"><p class="eyeline">Available today</p><h2>Choose your starting point.</h2><div class="entry-links"><a href="packages.html#hospital"><h3>For hospitals ↗</h3><p>Outpatient care and billing, with laboratory available as an add-on.</p></a><a href="packages.html#laboratory"><h3>For laboratories ↗</h3><p>Requests, specimens, verified reports and billing for diagnostic teams.</p></a></div></section>
+      <section class="control-band"><div class="shell demo-close"><h2>See your workflow in Telemex.</h2><a class="btn btn--lime" href="contact.html">Book a walkthrough ↗</a></div></section>
     </main>
-
     <footer class="foot">
       <div class="shell">
         <div class="foot-top">
