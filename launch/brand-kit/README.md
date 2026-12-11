@@ -33,5 +33,6 @@ Use Instrument Sans throughout. Set headlines at 650, labels at 600, and body co
 | `06-product/` | Two 1600 × 1200 product mockups showing Hospital and Laboratory workspaces from the demo capture. |
 | `07-landing/` | Desktop and mobile landing page concepts for reviewing the message, device placement, and booking CTA. |
 | `08-badges/` | Transparent PNGs for New and Launch Day. |
+| `09-screenshots/` | Four 2880 × 1800 browser captures of the updated front desk, laboratory reception, finance, and administration dashboards. The captures use fictional demo records in a preview of the clinic frontend. |
 
 The flyer and social artwork point to the Telemex website. The booking link and flyer QR code are pending the confirmed booking URL.
