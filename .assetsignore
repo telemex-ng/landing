@@ -1,6 +1,11 @@
 # Repository files that must never be served as public assets.
 .git
 .github
+.agents
+.aws
+.codex
+.stitch.json
+DESIGN.md
 README.md
 HANDOFF.md
 launch

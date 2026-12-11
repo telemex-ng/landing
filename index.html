@@ -1,22 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Telemex | One record. Every care team.</title>
-    <meta name="description" content="Telemex is a modular HMIS for hospitals and laboratories. Outpatient care, laboratory, finance and reporting on one patient record. Hospital and Laboratory packages are available now." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telemex: Hospital and Laboratory Operating Platform</title>
+    <meta
+      name="description"
+      content="Telemex is a modular HMIS connecting outpatient care, diagnostic laboratory workflows, finance, and reporting around one authoritative patient record."
+    />
     <meta name="theme-color" content="#0c2a25" />
+    <link rel="icon" type="image/svg+xml" href="assets/brand/telemex-icon-primary.svg" />
+    <link rel="apple-touch-icon" href="assets/brand/telemex-icon-512px.png" />
     <link rel="canonical" href="https://telemex.com.ng/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Telemex" />
-    <meta property="og:title" content="Telemex | One record. Every care team." />
-    <meta property="og:description" content="A modular HMIS for hospitals and laboratories. Start with Hospital or Laboratory. Add departments as you grow." />
+    <meta property="og:title" content="Telemex: Hospital and Laboratory Operating Platform" />
+    <meta
+      property="og:description"
+      content="A modular HMIS connecting outpatient care, diagnostic laboratory workflows, finance, and reporting around one authoritative patient record."
+    />
     <meta property="og:url" content="https://telemex.com.ng/" />
-    <meta property="og:image" content="https://telemex.com.ng/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -26,115 +35,1145 @@
         "applicationCategory": "HealthApplication",
         "applicationSubCategory": "Hospital management information system (HMIS)",
         "operatingSystem": "Web",
-        "description": "A modular HMIS for hospitals and laboratories, connecting outpatient care, laboratory, pharmacy, finance and reporting around one patient record.",
-        "url": "https://telemex.com.ng/",
-        "audience": { "@type": "Audience", "audienceType": "Hospitals, laboratories and health systems" },
-        "featureList": [
-          "Shared patient record and staff access",
-          "Outpatient scheduling, queues and consultation workflow",
-          "Laboratory requests, specimen tracking, verification and report delivery",
-          "Finance, billing and reconciliation",
-          "Role-based access and append-only audit",
-          "White-label hospital deployment"
-        ]
+        "description": "A modular HMIS connecting outpatient care, diagnostic laboratory workflows, finance, and reporting around one authoritative patient record.",
+        "url": "https://telemex.com.ng/"
       }
     </script>
   </head>
-  <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
 
-    <header class="site-head">
-      <div class="head-in">
-        <a class="brand" href="index.html" aria-label="Telemex home">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>Telemex</span>
-        </a>
-        <nav class="nav" aria-label="Primary">
-          <a href="platform.html">Platform</a>
-          <a href="packages.html#hospital">For hospitals</a> <a href="packages.html#laboratory">For laboratories</a>
-          <a href="solutions.html">Workspaces</a>
-          <a href="governance.html">Governance</a>
-          <a href="about.html">Company</a>
-        </nav>
-        <div class="head-actions">
-          <a class="head-login" href="contact.html">Contact</a>
-          <a class="btn btn--sm" href="contact.html">Book a demo <span class="arw" aria-hidden="true">↗</span></a>
-          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Open menu">
-            <span></span><span></span>
+    <!-- 1. FLOATING PILL STICKY NAVBAR -->
+    <header class="site-header">
+      <div class="nav-pill">
+        <div class="nav-left">
+          <a href="#top" class="brand-link focus-clay" aria-label="Telemex home">
+            <img
+              class="brand-lockup"
+              src="assets/brand/telemex-lockup-primary.svg"
+              alt="Telemex"
+              width="146"
+              height="32"
+            />
+          </a>
+
+          <nav aria-label="Primary" class="nav-links">
+            <a href="#platform" class="focus-clay">Platform</a>
+            <a href="#workspaces" class="focus-clay">Workspaces</a>
+            <a href="#packages" class="focus-clay">Packages</a>
+            <a href="#governance" class="focus-clay">Governance</a>
+          </nav>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#walkthrough" class="nav-contact focus-clay">Contact</a>
+          <a href="#walkthrough" class="btn btn--nav focus-clay">Book a demo</a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="nav-menu-btn focus-clay"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
           </button>
         </div>
       </div>
-      <div class="nav-overlay" id="nav-overlay">
-        <a href="platform.html">Platform</a>
-        <a href="packages.html#hospital">For hospitals</a> <a href="packages.html#laboratory">For laboratories</a>
-        <a href="solutions.html">Workspaces</a>
-        <a href="governance.html">Governance</a>
-        <a href="about.html">Company</a>
-        <a href="contact.html">Contact</a>
-        <a class="btn btn--lime" href="contact.html">Book a demo <span class="arw" aria-hidden="true">↗</span></a>
-        <small>telemex.com.ng</small>
-      </div>
+
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="nav-drawer" hidden>
+        <a href="#platform" class="focus-clay">Platform</a>
+        <a href="#workspaces" class="focus-clay">Workspaces</a>
+        <a href="#packages" class="focus-clay">Packages</a>
+        <a href="#governance" class="focus-clay">Governance</a>
+        <a href="#walkthrough" class="focus-clay">Contact</a>
+      </nav>
     </header>
 
-    <main id="main" class="care-home">
-      <section class="visit shell">
-        <div class="visit-copy"><p class="eyeline">Hospital &amp; laboratory software</p>
-          <h1>One record.<br>Every <em>care team.</em></h1>
-          <p>From the front desk to the laboratory, each team picks up where the last one left off.</p>
-          <a class="btn" href="contact.html">Book a walkthrough <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#workspaces">Explore the workspaces ↓</a>
+    <main id="top">
+      <!-- 2. FULL-BLEED 50/50 SPLIT HERO -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="font-display hero-title">
+              One record.<br />Every <span class="accent-teal">care team.</span>
+            </h1>
+
+            <p class="hero-lede">
+              Telemex is a modular HMIS connecting outpatient care, diagnostic laboratory workflows, finance, and reporting around one authoritative patient record.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#walkthrough" class="btn btn--primary focus-clay">Book a walkthrough</a>
+              <a href="#packages" class="btn btn--ghost focus-clay">Explore packages</a>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <img
+              src="assets/images/hero_clinical_care.jpg"
+              alt="Hospital physician consulting with a patient in a bright outpatient clinic"
+              class="hero-bg-img"
+            />
+            <div class="hero-overlay"></div>
+
+            <div class="workflow-tree">
+              <div class="wf-card wf-card--trigger animate-hero-node-1">
+                <div class="wf-card-head wf-card-head--divided">
+                  <span class="wf-eyebrow wf-eyebrow--teal">01 · Consultation Order</span>
+                  <span class="wf-time tabular-nums">09:14</span>
+                </div>
+                <p class="wf-title">Dr. Okafor orders CBC &amp; Fasting Lipid Panel</p>
+                <p class="wf-meta tabular-nums">Patient: Chidi Nwosu · MRN-20841 · #ENC-4092</p>
+              </div>
+
+              <svg width="280" height="44" viewBox="0 0 280 44" fill="none" class="wf-connector" aria-hidden="true">
+                <path d="M140 0 V20 H44 V40" stroke="#fffdf7" stroke-opacity="0.55" stroke-width="1.5"></path>
+                <path d="M140 20 H236 V40" stroke="#fffdf7" stroke-opacity="0.55" stroke-width="1.5"></path>
+                <path d="M140 0 V20 H44 V40" stroke="#d9ff6b" stroke-width="2" stroke-linecap="round" class="animate-flow-left"></path>
+                <path d="M140 0 V20 H236 V40" stroke="#d9ff6b" stroke-width="2" stroke-linecap="round" class="animate-flow-right"></path>
+                <path d="M39 36 L44 42 L49 36" stroke="#fffdf7" stroke-opacity="0.85" stroke-width="1.5"></path>
+                <path d="M231 36 L236 42 L241 36" stroke="#fffdf7" stroke-opacity="0.85" stroke-width="1.5"></path>
+              </svg>
+
+              <div class="wf-branches">
+                <div class="wf-card wf-card--branch animate-hero-node-2">
+                  <div class="wf-card-head">
+                    <span class="wf-eyebrow wf-eyebrow--pine">02 · Lab Bench</span>
+                    <span class="live-dot" aria-hidden="true">
+                      <span class="live-dot__ping animate-dot-ping"></span>
+                      <span class="live-dot__core"></span>
+                    </span>
+                  </div>
+                  <p class="wf-title wf-title--branch">Specimen #LAB-8814</p>
+                  <p class="wf-meta">Accessioned &amp; queued for verification</p>
+                </div>
+
+                <div class="wf-card wf-card--branch animate-hero-node-2">
+                  <div class="wf-card-head">
+                    <span class="wf-eyebrow wf-eyebrow--teal">03 · Ledger</span>
+                    <span class="badge-reconciled">Reconciled</span>
+                  </div>
+                  <p class="wf-title wf-title--branch">Invoice #INV-4092-B</p>
+                  <p class="wf-meta">Linked to encounter, settled</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="visit-file"><div class="file-tab">Patient record</div><div class="file-body">
-          <div class="file-meta"><span>Outpatient encounter</span><span>Demo · OP/024</span></div>
-          <h2>Visit history</h2>
-          <div class="entries"><details name="encounter" open><summary><time>09:12</time><span><small>Reception</small><strong>Visit opened</strong></span></summary><p>The front desk matches the patient to their chart and adds the visit to the clinic queue.</p></details><details name="encounter" ><summary><time>09:28</time><span><small>Consultation</small><strong>Test requested</strong></span></summary><p>The clinician signs the encounter and sends a full blood count request to the laboratory.</p></details><details name="encounter" ><summary><time>09:44</time><span><small>Laboratory</small><strong>Specimen received</strong></span></summary><p>The laboratory logs the sample against the original request and sends it to the bench.</p></details><details name="encounter" ><summary><time>10:16</time><span><small>Reporting</small><strong>Result verified</strong></span></summary><p>A reviewer signs the result. The released report returns to the patient’s chart.</p></details><details name="encounter" ><summary><time>10:30</time><span><small>Finance</small><strong>Invoice issued</strong></span></summary><p>The cashier can trace the billed service back to the encounter and record the payment.</p></details></div></div></div>
       </section>
-      <aside class="control-band"><div class="shell"><strong>Across every package</strong><span>Role-based access</span><span>Append-only audit history</span><a href="governance.html">Explore governance →</a></div></aside>
-      <section class="workspace-section shell" id="workspaces"><p class="eyeline">Department workspaces</p><h2>A closer look at the work.</h2>
-      <div class="work-list"><details name="workspace" open><summary>Front desk</summary><div class="work-content"><div><h3>Start the visit with the right chart.</h3><p>Match a returning patient, book the appointment and see who is waiting for care.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/front-desk-dashboard.webp" aria-label="Open full-size Front desk screenshot"><img loading="lazy" src="assets/screens/front-desk-dashboard.webp" alt="Front desk dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Laboratory</summary><div class="work-content"><div><h3>Keep the request with the specimen.</h3><p>Follow samples from reception through verification and release the report back to the chart.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/lab-dashboard-reception.webp" aria-label="Open full-size Laboratory screenshot"><img loading="lazy" src="assets/screens/lab-dashboard-reception.webp" alt="Laboratory dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Finance</summary><div class="work-content"><div><h3>Reconcile the services delivered.</h3><p>Review billing and payments against the encounter, with a history of adjustments.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/admin-dashboard-finance.webp" aria-label="Open full-size Finance screenshot"><img loading="lazy" src="assets/screens/admin-dashboard-finance.webp" alt="Finance dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details><details name="workspace" ><summary>Administration</summary><div class="work-content"><div><h3>See how the facility is running.</h3><p>Review visit volumes, queues and care activity across the facility.</p><a href="solutions.html">Explore department views →</a></div><figure><a href="assets/screens/admin-dashboard.webp" aria-label="Open full-size Administration screenshot"><img loading="lazy" src="assets/screens/admin-dashboard.webp" alt="Administration dashboard in Telemex"></a><figcaption>Product screen · Demo data</figcaption></figure></div></details></div></section>
-      <section class="film"><div class="shell film-layout"><div><p class="eyeline">Inside Telemex</p><h2>Follow a lab order.</h2><p>See the handoff from a clinical request to the laboratory worklist in this 45-second product walkthrough.</p></div><video controls playsinline preload="none" poster="assets/screens/lab-dashboard-reception.webp" aria-label="Telemex product walkthrough"><source src="assets/video/workflow.mp4" type="video/mp4"></video></div></section>
-      <section class="workspace-section shell"><p class="eyeline">Available today</p><h2>Choose your starting point.</h2><div class="entry-links"><a href="packages.html#hospital"><h3>For hospitals ↗</h3><p>Outpatient care and billing, with laboratory available as an add-on.</p></a><a href="packages.html#laboratory"><h3>For laboratories ↗</h3><p>Requests, specimens, verified reports and billing for diagnostic teams.</p></a></div></section>
-      <section class="control-band"><div class="shell demo-close"><h2>See your workflow in Telemex.</h2><a class="btn btn--lime" href="contact.html">Book a walkthrough ↗</a></div></section>
+
+      <!-- 3. ARCHITECTURE BAND (HOW TELEMEX WORKS ACCORDION) -->
+      <section id="platform" class="section-band">
+        <div class="shell">
+          <div class="section-head">
+            <h2 class="font-display section-title">
+              How Telemex <span class="accent-teal">works</span>
+            </h2>
+            <p class="section-lede">
+              Every clinical note, diagnostic specimen, and financial ledger writes back to one authoritative patient record, so teams never enter orders twice or chase paper slips.
+            </p>
+          </div>
+
+          <div class="platform-grid">
+            <div class="accordion-list" id="platform-accordion">
+              <div
+                class="accordion-item is-open"
+                data-open="true"
+                data-image="assets/images/care_team_candid.jpg"
+                data-alt="Hospital clinicians reviewing patient records together in an architectural corridor"
+              >
+                <button type="button" aria-expanded="true" aria-controls="acc-panel-1" class="accordion-trigger focus-clay">
+                  <span class="accordion-icon" aria-hidden="true">−</span>
+                  <span class="font-display accordion-heading">Shared Patient Record</span>
+                </button>
+                <div id="acc-panel-1" class="accordion-panel">
+                  <div class="accordion-panel-inner">
+                  <p class="accordion-lead">One authoritative patient identity across every visit and branch.</p>
+                  <ul class="accordion-bullets">
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Single MRN across outpatient clinics and diagnostic laboratories</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Longitudinal encounter notes, vitals, and verified lab history</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>No duplicate patient files across sites</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Live record updates visible to authorized care teams</span>
+                    </li>
+                  </ul>
+                  <a href="#workspaces" class="learn-more-link focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box" aria-hidden="true">→</span>
+                  </a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="accordion-item"
+                data-open="false"
+                data-image="assets/images/lab_diagnostics.jpg"
+                data-alt="Clinical laboratory specialist working at a diagnostic bench"
+              >
+                <button type="button" aria-expanded="false" aria-controls="acc-panel-2" class="accordion-trigger focus-clay">
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                  <span class="font-display accordion-heading">Department Handoffs</span>
+                </button>
+                <div id="acc-panel-2" class="accordion-panel" inert>
+                  <div class="accordion-panel-inner">
+                  <p class="accordion-lead">Orders placed in consultation route directly to downstream desks.</p>
+                  <ul class="accordion-bullets">
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Consultation requests flow straight to front desk and lab queues</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Specimen barcoding and bench tracking without paper slips</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Verified diagnostic reports publish back to the ordering chart</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Charges linked to each encounter sync to cashiering automatically</span>
+                    </li>
+                  </ul>
+                  <a href="#workspaces" class="learn-more-link focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box" aria-hidden="true">→</span>
+                  </a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="accordion-item"
+                data-open="false"
+                data-image="assets/images/hero_clinical_care.jpg"
+                data-alt="Hospital physician consulting with a patient in a bright outpatient clinic"
+              >
+                <button type="button" aria-expanded="false" aria-controls="acc-panel-3" class="accordion-trigger focus-clay">
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                  <span class="font-display accordion-heading">Modular Deployment</span>
+                </button>
+                <div id="acc-panel-3" class="accordion-panel" inert>
+                  <div class="accordion-panel-inner">
+                  <p class="accordion-lead">Start with Hospital or Laboratory workflows and expand on one record.</p>
+                  <ul class="accordion-bullets">
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Hospital Package and Laboratory Package available now</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Activate additional clinical modules without data migration</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Permissions set by role and scoped by department and facility</span>
+                    </li>
+                  </ul>
+                  <a href="#packages" class="learn-more-link focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box" aria-hidden="true">→</span>
+                  </a>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="accordion-item"
+                data-open="false"
+                data-image="assets/images/care_team_candid.jpg"
+                data-alt="Hospital clinicians reviewing patient records together in an architectural corridor"
+              >
+                <button type="button" aria-expanded="false" aria-controls="acc-panel-4" class="accordion-trigger focus-clay">
+                  <span class="accordion-icon" aria-hidden="true">+</span>
+                  <span class="font-display accordion-heading">Branded Enterprise Deployment</span>
+                </button>
+                <div id="acc-panel-4" class="accordion-panel" inert>
+                  <div class="accordion-panel-inner">
+                  <p class="accordion-lead">Operate under your health system’s own domain, identity, and governance.</p>
+                  <ul class="accordion-bullets">
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Custom institutional domain, branding, and report headers</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Audit trail that only adds entries for clinical and financial actions</span>
+                    </li>
+                    <li>
+                      <span class="bullet-sq" aria-hidden="true"></span>
+                      <span>Centralized tariff catalogs across all configured branches</span>
+                    </li>
+                  </ul>
+                  <a href="#governance" class="learn-more-link focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box" aria-hidden="true">→</span>
+                  </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="platform-visual-col">
+              <div class="platform-visual">
+                <img
+                  id="platform-accordion-image"
+                  src="assets/images/care_team_candid.jpg"
+                  alt="Hospital clinicians reviewing patient records together in an architectural corridor"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ORCHESTRATED DEPARTMENT WORKSPACES -->
+      <section id="workspaces" class="section-band">
+        <div class="shell">
+          <div class="section-head section-head--narrow">
+            <h2 class="font-display section-title">
+              Desks built for each job, on <span class="accent-teal">one shared chart.</span>
+            </h2>
+            <p class="section-lede">
+              One modular platform running every step, from front desk arrival through consultation, diagnostic bench, and financial reconciliation.
+            </p>
+          </div>
+
+          <div class="workspace-groups">
+            <!-- Group 1: Front Desk & Outpatient Care -->
+            <div class="workspace-group">
+              <div class="workspace-group-head">
+                <h3 class="font-display workspace-group-title">Front desk &amp; outpatient care</h3>
+                <p class="workspace-group-desc">
+                  Register patients once, manage clinic queues, and route orders directly from consultation.
+                </p>
+              </div>
+
+              <div class="workspace-cards">
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Unified MRN registration</h4>
+                  </div>
+                  <a href="#packages" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"></path>
+                    </svg>
+                    <h4 class="desk-title">Outpatient queues</h4>
+                  </div>
+                  <a href="#packages" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Consultation &amp; SOAP notes</h4>
+                  </div>
+                  <a href="#packages" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"></path>
+                    </svg>
+                    <h4 class="desk-title">Lab and service orders in one action</h4>
+                  </div>
+                  <a href="#packages" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            <!-- Group 2: Diagnostic Laboratory Bench -->
+            <div class="workspace-group">
+              <div class="workspace-group-head">
+                <h3 class="font-display workspace-group-title">Diagnostic laboratory bench</h3>
+                <p class="workspace-group-desc">
+                  Track every specimen from collection through each step of result verification and report delivery.
+                </p>
+              </div>
+
+              <div class="workspace-cards">
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"></path>
+                    </svg>
+                    <h4 class="desk-title">Walk in and referred test intake</h4>
+                  </div>
+                  <a href="#laboratories" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Specimen barcoding</h4>
+                  </div>
+                  <a href="#laboratories" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Verification against reference ranges</h4>
+                  </div>
+                  <a href="#laboratories" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Structured report publishing</h4>
+                  </div>
+                  <a href="#laboratories" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            <!-- Group 3: Finance & Reconciliation -->
+            <div class="workspace-group">
+              <div class="workspace-group-head">
+                <h3 class="font-display workspace-group-title">Finance &amp; reconciliation</h3>
+                <p class="workspace-group-desc">
+                  Tie every consultation fee, laboratory panel, and adjustment directly to a verified clinical encounter.
+                </p>
+              </div>
+
+              <div class="workspace-cards">
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0c1.1.128 1.907 1.077 1.907 2.185Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Invoicing tied to encounters</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Cashiering &amp; shift settlement</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Waivers &amp; refunds</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Daily collections for each branch</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            <!-- Group 4: Administration & Multi-Site Control -->
+            <div class="workspace-group">
+              <div class="workspace-group-head">
+                <h3 class="font-display workspace-group-title">Administration and control across sites</h3>
+                <p class="workspace-group-desc">
+                  Govern permissions, service tariffs, and audit trails that only add entries across every configured site.
+                </p>
+              </div>
+
+              <div class="workspace-cards">
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Access control by role</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"></path>
+                    </svg>
+                    <h4 class="desk-title">Audit trail that only adds</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25"></path>
+                    </svg>
+                    <h4 class="desk-title">Centralized tariff catalogs</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+
+                <article class="desk-card">
+                  <div class="desk-card-top">
+                    <svg class="desk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"></path>
+                    </svg>
+                    <h4 class="desk-title">Your brand on every site</h4>
+                  </div>
+                  <a href="#governance" class="learn-more-link learn-more-link--sm focus-clay">
+                    <span>Learn more</span>
+                    <span class="arrow-box arrow-box--sm" aria-hidden="true">→</span>
+                  </a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MODULAR PACKAGES & EXPANSION (4-COLUMN COMPARISON GRID) -->
+      <section id="packages" class="section-band">
+        <div class="shell">
+          <div class="section-head">
+            <h2 class="font-display section-title">
+              Deploy what you need now. <span class="accent-teal">Expand on one record.</span>
+            </h2>
+            <p class="section-lede">
+              Start with our core Hospital or Laboratory package today and activate specialized modules on the same patient record as you grow.
+            </p>
+          </div>
+
+          <div class="packages-grid">
+            <!-- 1. Hospital -->
+            <article class="pkg-card">
+              <div class="pkg-head">
+                <svg class="pkg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="10" width="24" height="20" rx="3"></rect>
+                  <path d="M18 15v10M13 20h10" stroke-linecap="round"></path>
+                  <path d="M13 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke-linecap="round"></path>
+                </svg>
+
+                <div>
+                  <h3 class="font-display pkg-name">Hospital</h3>
+                  <p class="pkg-audience">For outpatient clinics &amp; hospitals</p>
+                </div>
+
+                <div>
+                  <p class="font-display pkg-status">Available now</p>
+                  <p class="pkg-sub">Core outpatient HMIS &amp; billing</p>
+                </div>
+
+                <a href="#walkthrough" class="pkg-cta pkg-cta--primary focus-clay">Request hospital demo</a>
+              </div>
+
+              <div class="pkg-features">
+                <p class="pkg-features-label">Core hospital operations:</p>
+                <ul class="pkg-list">
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Outpatient scheduling &amp; clinic queues</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Unified MRN patient registration</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Consultation, SOAP notes &amp; vitals</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Clinical and lab orders in one action</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Billing and cashiering tied to each encounter</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Diagnostic laboratory module <span class="badge-inline badge-inline--mist">Extension</span></span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 2. Laboratory -->
+            <article id="laboratories" class="pkg-card">
+              <div class="pkg-head">
+                <svg class="pkg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M14 6h8M15 6v7.5l-6.2 11.1A3 3 0 0 0 11.4 29h13.2a3 3 0 0 0 2.6-4.4L21 13.5V6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M11 22h14" stroke-linecap="round"></path>
+                </svg>
+
+                <div>
+                  <h3 class="font-display pkg-name">Laboratory</h3>
+                  <p class="pkg-audience">For diagnostic labs &amp; networks</p>
+                </div>
+
+                <div>
+                  <p class="font-display pkg-status">Available now</p>
+                  <p class="pkg-sub">Standalone or integrated LIS</p>
+                </div>
+
+                <a href="#walkthrough" class="pkg-cta pkg-cta--sand focus-clay">Request lab demo</a>
+              </div>
+
+              <div class="pkg-features">
+                <p class="pkg-features-label">Core laboratory operations:</p>
+                <ul class="pkg-list">
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Walk in patients and clinician referrals</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Specimen barcoding &amp; bench queues</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Verification against reference ranges</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Structured report publishing</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Diagnostic billing &amp; referral settlement</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Specimen routing across branches</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 3. Expansion Roadmap -->
+            <article class="pkg-card">
+              <div class="pkg-head">
+                <svg class="pkg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="6" width="10" height="10" rx="2"></rect>
+                  <rect x="20" y="6" width="10" height="10" rx="2"></rect>
+                  <rect x="6" y="20" width="10" height="10" rx="2"></rect>
+                  <path d="M25 20v10M20 25h10" stroke-linecap="round"></path>
+                </svg>
+
+                <div>
+                  <h3 class="font-display pkg-name">Expansion</h3>
+                  <p class="pkg-audience">Scheduled modules on one chart</p>
+                </div>
+
+                <div>
+                  <p class="font-display pkg-status">Coming soon</p>
+                  <p class="pkg-sub">Modules switch on with no data migration</p>
+                </div>
+
+                <a href="#walkthrough" class="pkg-cta pkg-cta--sand focus-clay">Explore roadmap</a>
+              </div>
+
+              <div class="pkg-features">
+                <p class="pkg-features-label">Scheduled modular releases:</p>
+                <ul class="pkg-list">
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span><strong class="pkg-strong">Pharmacy</strong> with dispensing &amp; batch stock ledger <span class="badge-inline badge-inline--sand">Soon</span></span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span><strong class="pkg-strong">Radiology</strong> with imaging orders &amp; structured reporting <span class="badge-inline badge-inline--sand">Soon</span></span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span><strong class="pkg-strong">Inpatient</strong> with ward admissions, beds &amp; rounds <span class="badge-inline badge-inline--sand">Soon</span></span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span><strong class="pkg-strong">HMO &amp; Claims</strong> with eligibility &amp; batch reconciliation <span class="badge-inline badge-inline--sand">Soon</span></span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. Enterprise Multi-Site -->
+            <article class="pkg-card pkg-card--featured">
+              <div class="pkg-head">
+                <svg class="pkg-icon pkg-icon--teal" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="18" cy="10" r="4"></circle>
+                  <circle cx="9" cy="25" r="4"></circle>
+                  <circle cx="27" cy="25" r="4"></circle>
+                  <path d="M15.8 13.4 11.2 21.6M20.2 13.4l4.6 8.2M13 25h10" stroke-linecap="round"></path>
+                </svg>
+
+                <div>
+                  <h3 class="font-display pkg-name">Enterprise</h3>
+                  <p class="pkg-audience">For health systems with many sites</p>
+                </div>
+
+                <div>
+                  <p class="font-display pkg-status">Branded</p>
+                  <p class="pkg-sub">Your own domain and control across branches</p>
+                </div>
+
+                <a href="#walkthrough" class="pkg-cta pkg-cta--primary focus-clay">Book enterprise demo</a>
+              </div>
+
+              <div class="pkg-features">
+                <p class="pkg-features-label">All Hospital &amp; Lab features, plus:</p>
+                <ul class="pkg-list">
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Your own domain and report headers</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>One tariff catalog for all sites</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Access control by department and branch</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Audit trail that only adds entries, clinical and financial</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Daily collections for each branch</span>
+                  </li>
+                  <li>
+                    <svg class="pkg-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"></path></svg>
+                    <span>Dedicated implementation walkthrough</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ENTERPRISE GOVERNANCE (2x2 MIST WASH CARDS) -->
+      <section id="governance" class="section-band">
+        <div class="shell">
+          <div class="section-head">
+            <h2 class="font-display section-title">
+              Accountability built into <span class="accent-teal">every action.</span>
+            </h2>
+            <p class="section-lede">
+              Engineered for medical directors, finance controllers, and health system administrators who require clear operational boundaries.
+            </p>
+          </div>
+
+          <div class="gov-grid">
+            <article class="gov-card">
+              <div class="gov-icon-wrap">
+                <svg class="gov-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M20 5 8 10v9c0 7.8 5.1 14.9 12 16.8 6.9-1.9 12-9 12-16.8v-9L20 5Z" fill="#ddebe0" stroke="currentColor" stroke-linejoin="round"></path>
+                  <rect x="15" y="18" width="10" height="8" rx="1.5" fill="#d9ff6b" stroke="currentColor"></rect>
+                  <path d="M17 18v-2.5a3 3 0 0 1 6 0V18" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="gov-body">
+                <h3 class="font-display gov-title">Access Control by Role</h3>
+                <p class="gov-desc">
+                  Permissions are scoped by department, facility branch, and clinical role so staff access only the records and approval actions required for their desk.
+                </p>
+              </div>
+            </article>
+
+            <article class="gov-card">
+              <div class="gov-icon-wrap">
+                <svg class="gov-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="7" y="6" width="22" height="28" rx="3" fill="#fffdf7" stroke="currentColor"></rect>
+                  <path d="M13 14h10M13 20h10M13 26h6" stroke-linecap="round"></path>
+                  <circle cx="29" cy="28" r="6" fill="#d9ff6b" stroke="currentColor"></circle>
+                  <path d="m26.5 28 1.7 1.7 3.3-3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="gov-body">
+                <h3 class="font-display gov-title">Audit Trail That Only Adds</h3>
+                <p class="gov-desc">
+                  Every clinical note edit, diagnostic result verification, and invoice adjustment is recorded permanently with user identity, timestamp, and prior state.
+                </p>
+              </div>
+            </article>
+
+            <article class="gov-card">
+              <div class="gov-icon-wrap">
+                <svg class="gov-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="6" y="8" width="24" height="20" rx="3" fill="#fffdf7" stroke="currentColor"></rect>
+                  <path d="M6 14h24" stroke-linecap="round"></path>
+                  <path d="M11 20h8M11 24h5" stroke-linecap="round"></path>
+                  <path d="M27 22v9l5-3-5-6Z" fill="#d9ff6b" stroke="currentColor" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <div class="gov-body">
+                <h3 class="font-display gov-title">Reconciliation Tied to Encounters</h3>
+                <p class="gov-desc">
+                  Every billable line item, receipt, and waiver ties back to the encounter or laboratory request that created it, so no service goes unbilled and nothing needs manual matching.
+                </p>
+              </div>
+            </article>
+
+            <article class="gov-card">
+              <div class="gov-icon-wrap">
+                <svg class="gov-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M6 12a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H16l-6 5v-5H9a3 3 0 0 1-3-3V12Z" fill="#fffdf7" stroke="currentColor" stroke-linejoin="round"></path>
+                  <circle cx="14" cy="18" r="2.2" fill="#d9ff6b" stroke="currentColor"></circle>
+                  <circle cx="20" cy="18" r="2.2" fill="#d9ff6b" stroke="currentColor"></circle>
+                  <circle cx="26" cy="18" r="2.2" fill="#d9ff6b" stroke="currentColor"></circle>
+                </svg>
+              </div>
+              <div class="gov-body">
+                <h3 class="font-display gov-title">Branded Deployment</h3>
+                <p class="gov-desc">
+                  Operate Telemex under your institution’s own domain, visual identity, and printed report headers across every hospital and diagnostic center in your group.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FREQUENTLY ASKED QUESTIONS -->
+      <section id="faq" class="section-band">
+        <div class="shell">
+          <div class="faq-wrap">
+            <h2 class="font-display section-title section-title--faq">Frequently asked questions</h2>
+
+            <div id="faq-accordion" class="faq-list">
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-1" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    Can we deploy Telemex for just our outpatient clinics or standalone diagnostic laboratory first?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-1" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Yes. You can launch with either the Hospital Package or the Laboratory Package and add more departments such as Pharmacy, Radiology, Inpatient, or HMO and Claims to the same patient record later, without migrating data.
+                  </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-2" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    How does Telemex prevent duplicate patient files across multiple branches?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-2" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Every patient is registered once under a unified Medical Record Number (MRN). Authorized reception, consultation, and laboratory teams across all configured branches read from and write back to that same authoritative chart.
+                  </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-3" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    What happens when a clinician orders a lab test during consultation?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-3" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Orders placed in consultation route directly to the laboratory bench queue and financial ledger with specimen barcoding and line items tied to each encounter, so there are no paper slips and no need to enter data twice.
+                  </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-4" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    Can we run Telemex under our own hospital or laboratory brand?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-4" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Yes. Branded enterprise deployment lets your health system run Telemex on its own domain with institutional branding, custom printed report headers, and centralized tariff catalogs.
+                  </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-5" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    How are clinical edits and financial adjustments tracked for governance?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-5" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Telemex maintains access controls set by role and scoped by department and branch, alongside an audit trail that only adds entries and records user identity, timestamp, and prior state for every clinical note edit, result verification, and invoice adjustment.
+                  </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item" data-open="false">
+                <button type="button" aria-expanded="false" aria-controls="faq-panel-6" class="faq-trigger focus-clay">
+                  <span class="faq-question">
+                    How does reconciliation tied to encounters work for finance teams?
+                  </span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-6" class="faq-panel" inert>
+                  <div class="faq-panel-inner">
+                  <p class="faq-answer">
+                    Every billable fee, diagnostic panel, waiver, and refund ties directly back to an originating clinical encounter or laboratory request, giving cashiering and finance controllers clear reconciliation for each shift and each branch.
+                  </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CLOSING WALKTHROUGH CTA CARD -->
+      <section id="walkthrough" class="section-band section-band--closing">
+        <div class="shell">
+          <div class="cta-card">
+            <h2 class="font-display cta-title">See Telemex in action</h2>
+            <p class="cta-desc">
+              Schedule a live session with our implementation team to walk through outpatient handoffs, laboratory verification, and governance across sites, tailored to the workflow in your facility.
+            </p>
+            <div class="cta-actions">
+              <a href="mailto:telemex.health@gmail.com?subject=Telemex%20Enterprise%20Walkthrough" class="btn btn--primary focus-clay">
+                Book your demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="foot">
+
+    <!-- 9. MULTI-ROW ENTERPRISE FOOTER + NEWSLETTER BANNER -->
+    <footer id="company" class="site-footer">
       <div class="shell">
-        <div class="foot-top">
-          <div>
-            <a class="brand foot-brand" href="index.html">
-              <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>Telemex</span>
-            </a>
-            <p>The modular HMIS for hospitals and laboratories. One patient record, one financial history, every care team connected.</p>
-            <a class="foot-mail" href="mailto:telemex.health@gmail.com">telemex.health@gmail.com ↗</a>
+        <div class="footer-matrix">
+          <div class="footer-left">
+            <div class="footer-brand-stack">
+              <a href="#top" class="footer-brand focus-clay" aria-label="Telemex home">
+                <img
+                  class="footer-lockup"
+                  src="assets/brand/telemex-lockup-reverse.svg"
+                  alt="Telemex"
+                  width="155"
+                  height="34"
+                />
+              </a>
+
+              <div class="social-row">
+                <a href="#company" aria-label="Telemex on LinkedIn" class="focus-clay">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                  </svg>
+                </a>
+                <a href="#company" aria-label="Telemex on YouTube" class="focus-clay">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73Z"></path>
+                  </svg>
+                </a>
+                <a href="#company" aria-label="Telemex on X" class="focus-clay">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-legal">
+              <a href="#company">Careers</a>
+              <a href="#company">Terms of Use</a>
+              <a href="#company">Privacy Policy</a>
+              <a href="#governance">System Architecture</a>
+              <p class="footer-copyright">© Telemex Health 2026</p>
+            </div>
           </div>
-          <div class="foot-cols">
-            <div>
-              <strong>Platform</strong>
-              <a href="platform.html">Overview</a>
-              <a href="solutions.html">Solutions</a>
-              <a href="governance.html">Governance</a>
-              <a href="about.html">Company</a>
+
+          <div class="footer-cols-wrap">
+            <div class="footer-cols-row">
+              <div class="footer-col">
+                <p class="footer-col-label">Platform</p>
+                <ul>
+                  <li><a href="#platform">Shared Patient Record</a></li>
+                  <li><a href="#platform">How Telemex Works</a></li>
+                  <li><a href="#platform">Department Handoffs</a></li>
+                  <li><a href="#platform">Modular Deployment</a></li>
+                  <li><a href="#governance">Branded Enterprise</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Packages</p>
+                <ul>
+                  <li><a href="#packages">Hospital Package</a></li>
+                  <li><a href="#laboratories">Laboratory Package</a></li>
+                  <li><a href="#packages">Optional Lab Extension</a></li>
+                  <li><a href="#governance">Directory for Many Sites</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Roadmap</p>
+                <ul>
+                  <li><a href="#packages">Pharmacy</a></li>
+                  <li><a href="#packages">Radiology</a></li>
+                  <li><a href="#packages">Inpatient</a></li>
+                  <li><a href="#packages">HMO &amp; Claims</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Deployment</p>
+                <ul>
+                  <li><a href="#packages">Outpatient Clinics</a></li>
+                  <li><a href="#laboratories">Diagnostic Networks</a></li>
+                  <li><a href="#governance">Health Systems with Many Sites</a></li>
+                  <li><a href="#walkthrough">Implementation &amp; Support</a></li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <strong>Packages</strong>
-              <a href="packages.html">Hospital</a>
-              <a href="packages.html">Laboratory</a>
-              <a href="packages.html">Hospital Pharmacy</a>
-            </div>
-            <div>
-              <strong>Contact</strong>
-              <a href="contact.html">Book a demo</a>
-              <a href="privacy.html">Privacy</a>
-              <a href="terms.html">Terms</a>
+
+            <div class="footer-cols-row">
+              <div class="footer-col">
+                <p class="footer-col-label">Outpatient Care</p>
+                <ul>
+                  <li><a href="#workspaces">Unified MRN Registration</a></li>
+                  <li><a href="#workspaces">Outpatient Queues</a></li>
+                  <li><a href="#workspaces">Consultation &amp; SOAP Notes</a></li>
+                  <li><a href="#workspaces">Lab Orders in One Action</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Laboratory Bench</p>
+                <ul>
+                  <li><a href="#workspaces">Walk In and Referred Intake</a></li>
+                  <li><a href="#workspaces">Specimen Barcoding</a></li>
+                  <li><a href="#workspaces">Reference Verification</a></li>
+                  <li><a href="#workspaces">Structured Reports</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Finance &amp; Audit</p>
+                <ul>
+                  <li><a href="#workspaces">Invoicing Tied to Encounters</a></li>
+                  <li><a href="#workspaces">Cashiering &amp; Settlement</a></li>
+                  <li><a href="#governance">Access by Role</a></li>
+                  <li><a href="#governance">Audit Trail That Only Adds</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <p class="footer-col-label">Company</p>
+                <ul>
+                  <li><a href="#top">Overview</a></li>
+                  <li><a href="#platform">Architecture</a></li>
+                  <li><a href="#walkthrough">Book a Walkthrough</a></li>
+                  <li><a href="mailto:telemex.health@gmail.com">telemex.health@gmail.com</a></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-        <p class="foot-word" aria-hidden="true">Telemex</p>
-        <div class="foot-bottom">
-          <span>© <span id="current-year">2026</span> Telemex. All rights reserved.</span>
-          <span>Hospital and Laboratory available now.</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
+
       </div>
     </footer>
 

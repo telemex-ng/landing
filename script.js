@@ -1,369 +1,192 @@
 /* ==========================================================================
-   Telemex site behaviour. Vanilla, no dependencies.
+   Telemex Enterprise HMIS Platform — Client Interactions & Scroll Motion
    ========================================================================== */
 
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-const prefersReduced = () => reduced.matches;
+(function () {
+  "use strict";
 
-/* ---------------------------------------------------------------- header -- */
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const head = document.querySelector(".site-head");
-if (head) {
-  const sync = () => head.classList.toggle("is-stuck", window.scrollY > 12);
-  sync();
-  window.addEventListener("scroll", sync, { passive: true });
-}
+  // 1. Glassmorphic header scroll state + active section nav tracking
+  const header = document.querySelector(".site-header");
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
 
-/* ---------------------------------------------------------- mobile menu -- */
+  if (header) {
+    const syncHeaderScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
+    };
+    syncHeaderScroll();
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+  }
 
-const menuBtn = document.querySelector(".menu-btn");
-const overlay = document.querySelector(".nav-overlay");
-if (menuBtn && overlay) {
-  const setMenu = (open) => {
-    menuBtn.setAttribute("aria-expanded", String(open));
-    overlay.classList.toggle("is-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
-  };
-  menuBtn.addEventListener("click", () =>
-    setMenu(menuBtn.getAttribute("aria-expanded") !== "true"),
-  );
-  overlay.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setMenu(false);
-  });
-}
+  if (navLinks.length > 0 && "IntersectionObserver" in window) {
+    const sections = navLinks
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        return el ? { id, el, link } : null;
+      })
+      .filter(Boolean);
 
-/* ------------------------------------------------------- headline splits -- */
-
-const splitHeadline = (el) => {
-  const source = [...el.childNodes];
-  const frag = document.createDocumentFragment();
-  let index = 0;
-
-  const pushWords = (text, target) => {
-    text.split(/(\s+)/).forEach((part) => {
-      if (!part) return;
-      if (!part.trim()) {
-        target.appendChild(document.createTextNode(part));
-        return;
-      }
-      const w = document.createElement("span");
-      w.className = "w";
-      w.style.setProperty("--i", index++);
-      const inner = document.createElement("span");
-      inner.textContent = part;
-      w.appendChild(inner);
-      target.appendChild(w);
-    });
-  };
-
-  source.forEach((node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      pushWords(node.textContent, frag);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.tagName === "BR") {
-        frag.appendChild(document.createElement("br"));
-        return;
-      }
-      const clone = node.cloneNode(false);
-      pushWords(node.textContent, clone);
-      frag.appendChild(clone);
-    }
-  });
-
-  el.textContent = "";
-  el.appendChild(frag);
-  el.classList.add("split-line");
-};
-
-document.querySelectorAll("[data-split]").forEach((el) => {
-  if (prefersReduced()) return;
-  splitHeadline(el);
-});
-
-/* --------------------------------------------------------------- reveals -- */
-
-const revealEls = document.querySelectorAll("[data-reveal], [data-clip], [data-split]");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
+    const setActiveLink = (activeId) => {
+      sections.forEach(({ id, link }) => {
+        link.classList.toggle("is-active", id === activeId);
       });
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
-  );
-  revealEls.forEach((el) => io.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add("in"));
-}
+    };
 
-/* -------------------------------------------------------------- parallax -- */
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
-let ticking = false;
-
-const runParallax = () => {
-  ticking = false;
-  if (prefersReduced()) return;
-  const viewport = window.innerHeight;
-  parallaxEls.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.bottom < -200 || rect.top > viewport + 200) return;
-    const speed = parseFloat(el.dataset.parallax) || 0.08;
-    const offset = (rect.top + rect.height / 2 - viewport / 2) * -speed;
-    el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
-  });
-};
-
-const requestParallax = () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(runParallax);
-};
-
-if (parallaxEls.length && !prefersReduced()) {
-  requestParallax();
-  window.addEventListener("scroll", requestParallax, { passive: true });
-  window.addEventListener("resize", requestParallax);
-}
-
-/* ------------------------------------------------------- horizontal rail -- */
-
-const railWrap = document.querySelector(".rail-wrap");
-const railTrack = document.querySelector(".rail-track");
-let railTicking = false;
-
-const runRail = () => {
-  railTicking = false;
-  if (!railWrap || !railTrack || prefersReduced()) return;
-  if (window.innerWidth <= 1080) {
-    railTrack.style.transform = "";
-    return;
-  }
-  const rect = railWrap.getBoundingClientRect();
-  const travel = railWrap.offsetHeight - window.innerHeight;
-  const progress = Math.min(Math.max(-rect.top / Math.max(travel, 1), 0), 1);
-  const distance = Math.max(railTrack.scrollWidth - window.innerWidth + 40, 0);
-  railTrack.style.transform = `translate3d(${(-progress * distance).toFixed(1)}px, 0, 0)`;
-};
-
-const requestRail = () => {
-  if (railTicking) return;
-  railTicking = true;
-  requestAnimationFrame(runRail);
-};
-
-if (railWrap) {
-  requestRail();
-  window.addEventListener("scroll", requestRail, { passive: true });
-  window.addEventListener("resize", requestRail);
-}
-
-/* -------------------------------------------------------------- counters -- */
-
-const counters = document.querySelectorAll("[data-count]");
-if (counters.length && "IntersectionObserver" in window && !prefersReduced()) {
-  const countObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseFloat(el.dataset.count);
-        const suffix = el.dataset.suffix || "";
-        const decimals = (el.dataset.count.split(".")[1] || "").length;
-        const start = performance.now();
-        const step = (now) => {
-          const p = Math.min((now - start) / 1400, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = (target * eased).toFixed(decimals) + suffix;
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        countObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.6 },
-  );
-  counters.forEach((el) => countObserver.observe(el));
-} else {
-  counters.forEach((el) => (el.textContent = el.dataset.count + (el.dataset.suffix || "")));
-}
-
-/* ------------------------------------------------------------------ tabs -- */
-
-const wireTabs = (tabSelector, panelSelector, tabKey, panelKey) => {
-  const tabs = [...document.querySelectorAll(tabSelector)];
-  const panels = [...document.querySelectorAll(panelSelector)];
-  if (!tabs.length || !panels.length) return;
-
-  const select = (tab) => {
-    const key = tab.dataset[tabKey];
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset[panelKey] !== key;
-    });
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", (e) => {
-      const last = tabs.length - 1;
-      let next = null;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[i === last ? 0 : i + 1];
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[i === 0 ? last : i - 1];
-      if (e.key === "Home") next = tabs[0];
-      if (e.key === "End") next = tabs[last];
-      if (!next) return;
-      e.preventDefault();
-      select(next);
-      next.focus();
-    });
-  });
-};
-
-wireTabs("[data-flow-tab]", "[data-flow-panel]", "flowTab", "flowPanel");
-wireTabs("[data-role-tab]", "[data-role-panel]", "roleTab", "rolePanel");
-
-// Pause the flow dot when its diagram leaves the viewport.
-const flowTrack = document.querySelector(".flow-track");
-if (flowTrack && "IntersectionObserver" in window) {
-  new IntersectionObserver(
-    (entries) => entries.forEach((e) => flowTrack.classList.toggle("is-paused", !e.isIntersecting)),
-    { threshold: 0.2 },
-  ).observe(flowTrack);
-}
-
-/* ------------------------------------------------------------------- FAQ -- */
-
-document.querySelectorAll(".faq-item > button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const item = button.closest(".faq-item");
-    const open = !item.classList.contains("open");
-    document.querySelectorAll(".faq-item").forEach((faq) => {
-      faq.classList.remove("open");
-      faq.querySelector("button").setAttribute("aria-expanded", "false");
-    });
-    if (open) {
-      item.classList.add("open");
-      button.setAttribute("aria-expanded", "true");
-    }
-  });
-});
-
-/* ------------------------------------------------------------------ form -- */
-
-const HUBSPOT_PORTAL_ID = "147554530";
-const HUBSPOT_FORM_ID = "c1dbe6fd-a16f-48df-be26-c664d2e22bd9";
-const HUBSPOT_ENDPOINT = `https://api-eu1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
-const FREE_TEXT = "tell_us_about_your_consultation_workflow__teams__governance__or_current_system";
-const FORM_READY_AT = Date.now();
-const MIN_SECONDS = 3;
-
-const demoForm = document.querySelector("#demo-form");
-
-// Package interest is UI-only: fold it into the existing free-text field.
-document.addEventListener(
-  "submit",
-  (event) => {
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement) || form.id !== "demo-form") return;
-    const interest = form.querySelector("#package-interest");
-    const textarea = form.querySelector(`[name="${FREE_TEXT}"]`);
-    const value = interest ? interest.value.trim() : "";
-    if (!textarea || !value || textarea.value.startsWith("Package interest:")) return;
-    textarea.value = `Package interest: ${value}\n${textarea.value}`.trimEnd();
-  },
-  true,
-);
-
-demoForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const fields = [...demoForm.querySelectorAll("[required]")];
-  fields.forEach((f) => f.classList.toggle("field-error", !f.checkValidity()));
-  const firstInvalid = fields.find((f) => !f.checkValidity());
-  const status = demoForm.querySelector(".form-status");
-
-  if (firstInvalid) {
-    status.textContent = "Please complete the highlighted fields before continuing.";
-    firstInvalid.focus();
-    return;
-  }
-
-  const data = new FormData(demoForm);
-  const honeypot = String(data.get("website") || "").trim();
-  const elapsed = (Date.now() - FORM_READY_AT) / 1000;
-  if (honeypot || elapsed < MIN_SECONDS) {
-    status.textContent = "Thanks, your request is in. Our team will be in touch shortly.";
-    demoForm.reset();
-    return;
-  }
-
-  const button = demoForm.querySelector('button[type="submit"]');
-  const label = button ? button.textContent : "";
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Sending…";
-  }
-  status.classList.remove("error");
-  status.textContent = "Sending your request…";
-
-  const field = (name, value) => ({ objectTypeId: "0-1", name, value });
-  const payload = {
-    submittedAt: Date.now(),
-    fields: [
-      field("full_name", String(data.get("full_name") || "").trim()),
-      field("email", String(data.get("email") || "").trim()),
-      field("hospital_or_health_system", String(data.get("hospital_or_health_system") || "").trim()),
-      field("your_role", String(data.get("your_role") || "")),
-      field(FREE_TEXT, String(data.get(FREE_TEXT) || "").trim()),
-    ],
-    context: { pageUri: window.location.href, pageName: "Telemex demo request" },
-    legalConsentOptions: {
-      consent: {
-        consentToProcess: true,
-        text: "I agree to be contacted about Telemex and understand my details will only be used to respond to this enquiry.",
+        if (visible.length > 0) {
+          setActiveLink(visible[0].target.id);
+        } else if (window.scrollY < 260) {
+          setActiveLink("");
+        }
       },
-    },
-  };
+      { rootMargin: "-28% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
 
-  try {
-    const response = await fetch(HUBSPOT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!response.ok) throw new Error(`HubSpot submission failed (${response.status})`);
-    status.textContent = "Thanks, your request is in. Our team will be in touch shortly.";
-    demoForm.reset();
-  } catch (error) {
-    console.error(error);
-    status.classList.add("error");
-    status.textContent = "We couldn't submit just now. Please email telemex.health@gmail.com directly.";
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = label;
-    }
+    sections.forEach(({ el }) => navObserver.observe(el));
   }
-});
 
-document.querySelectorAll("input, select, textarea").forEach((f) => {
-  f.addEventListener("input", () => f.classList.remove("field-error"));
-});
+  // 2. Mobile navigation drawer toggle
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const navDrawer = document.getElementById("mobile-nav-drawer");
 
-/* ------------------------------------------------------------------ misc -- */
+  if (menuBtn && navDrawer) {
+    const closeDrawer = () => {
+      menuBtn.setAttribute("aria-expanded", "false");
+      navDrawer.hidden = true;
+    };
 
-const year = document.querySelector("#current-year");
-if (year) year.textContent = new Date().getFullYear();
+    menuBtn.addEventListener("click", () => {
+      const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      navDrawer.hidden = isOpen;
+    });
 
-window.addEventListener("load", () => {
-  requestParallax();
-  requestRail();
-});
+    navDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeDrawer);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !navDrawer.hidden) {
+        closeDrawer();
+        menuBtn.focus();
+      }
+    });
+  }
+
+  // 3. Scroll-triggered staggered reveals (progressive enhancement)
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("has-motion");
+
+    const assignStagger = (selector, modulo) => {
+      document.querySelectorAll(selector).forEach((el, idx) => {
+        el.setAttribute("data-reveal", "");
+        if (modulo > 1) {
+          el.style.setProperty("--stagger", String(idx % modulo));
+        }
+      });
+    };
+
+    assignStagger(".section-head", 1);
+    assignStagger(".platform-visual-col", 1);
+    assignStagger(".accordion-item", 4);
+    assignStagger(".workspace-group", 1);
+    assignStagger(".desk-card", 4);
+    assignStagger(".pkg-card", 4);
+    assignStagger(".gov-card", 2);
+    assignStagger(".faq-item", 6);
+    assignStagger(".cta-card", 1);
+
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  // 4. "How Telemex works" accordion + smooth paired image cross-fade
+  const accordionItems = document.querySelectorAll("#platform-accordion .accordion-item");
+  const accordionImage = document.getElementById("platform-accordion-image");
+  let swapTimer = null;
+
+  accordionItems.forEach((item) => {
+    const trigger = item.querySelector(".accordion-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = item.getAttribute("data-open") === "true";
+      if (isOpen) return;
+
+      accordionItems.forEach((other) => {
+        const otherTrigger = other.querySelector(".accordion-trigger");
+        const otherIcon = other.querySelector(".accordion-icon");
+        const otherPanel = other.querySelector(".accordion-panel");
+        const active = other === item;
+
+        other.setAttribute("data-open", active ? "true" : "false");
+        other.classList.toggle("is-open", active);
+        if (otherTrigger) otherTrigger.setAttribute("aria-expanded", active ? "true" : "false");
+        if (otherIcon) otherIcon.textContent = active ? "−" : "+";
+        if (otherPanel) otherPanel.inert = !active;
+
+        if (active && accordionImage) {
+          const nextSrc = other.getAttribute("data-image");
+          const nextAlt = other.getAttribute("data-alt");
+          if (nextSrc && accordionImage.getAttribute("src") !== nextSrc) {
+            if (swapTimer) clearTimeout(swapTimer);
+            accordionImage.classList.add("is-swapping");
+            swapTimer = setTimeout(() => {
+              accordionImage.setAttribute("src", nextSrc);
+              if (nextAlt) accordionImage.setAttribute("alt", nextAlt);
+              accordionImage.classList.remove("is-swapping");
+            }, 140);
+          } else if (nextAlt) {
+            accordionImage.setAttribute("alt", nextAlt);
+          }
+        }
+      });
+    });
+  });
+
+  // 5. FAQ smooth accordion
+  const faqItems = document.querySelectorAll("#faq-accordion .faq-item");
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    const icon = item.querySelector(".faq-icon");
+    const panel = item.querySelector(".faq-panel");
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener("click", () => {
+      const isOpen = item.getAttribute("data-open") === "true";
+      const nextOpen = !isOpen;
+      item.setAttribute("data-open", nextOpen ? "true" : "false");
+      item.classList.toggle("is-open", nextOpen);
+      trigger.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      panel.inert = !nextOpen;
+      if (icon) icon.textContent = nextOpen ? "−" : "+";
+    });
+  });
+
+})();
