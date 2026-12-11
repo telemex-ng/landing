@@ -26,8 +26,8 @@ Use Instrument Sans throughout. Set headlines at 650, labels at 600, and body co
 | Folder | Files and use |
 | --- | --- |
 | `01-logo/` | Primary and reversed color lockups and icons, black and white variants, favicon PNGs, and a brand board. |
-| `02-print/` | Two A4 campaign posters. The launch flyer features an illustrative clinician portrait. The product flyer pairs the current front desk and laboratory reception screens in a studio mockup. Both CMYK PDFs have a 210 × 297 mm trim, 3 mm bleed on all sides, and 300 dpi artwork. |
-| `03-social/` | 1080 × 1080 Instagram feed announcement and 1080 × 1920 Stories. Use Coming Soon before launch week, Tomorrow on 13 December, and Launching Today on 14 December. |
+| `02-print/` | A4 launch, product, and We Are Live posters. The CMYK PDFs have a 210 × 297 mm trim, 3 mm bleed on all sides, and 300 dpi artwork. |
+| `03-social/` | A 1080 × 1080 Instagram announcement, a 1080 × 1350 We Are Live feed poster, and 1080 × 1920 Stories. Use Coming Soon before launch week, Tomorrow on 13 December, and We Are Live and Launching Today on 14 December. |
 | `04-features/` | Four 1080 × 1080 cards for outpatient operations, laboratory workflow, finance, and reporting. |
 | `05-banners/` | A 1920 × 900 website hero and 1200 × 480 newsletter header. |
 | `06-product/` | Two 1600 × 1200 product mockups showing Hospital and Laboratory workspaces from the demo capture. |
