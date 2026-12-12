@@ -5,8 +5,6 @@
 (function () {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   // 1. Glassmorphic header scroll state + active section nav tracking
   const header = document.querySelector(".site-header");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
@@ -31,6 +29,8 @@
     const setActiveLink = (activeId) => {
       sections.forEach(({ id, link }) => {
         link.classList.toggle("is-active", id === activeId);
+        if (id === activeId) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     };
 
@@ -60,12 +60,16 @@
     const closeDrawer = () => {
       menuBtn.setAttribute("aria-expanded", "false");
       navDrawer.hidden = true;
+      document.body.classList.remove("menu-open");
+      menuBtn.setAttribute("aria-label", "Open navigation menu");
     };
 
     menuBtn.addEventListener("click", () => {
       const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
       menuBtn.setAttribute("aria-expanded", isOpen ? "false" : "true");
       navDrawer.hidden = isOpen;
+      document.body.classList.toggle("menu-open", !isOpen);
+      menuBtn.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
     });
 
     navDrawer.querySelectorAll("a").forEach((link) => {
@@ -80,56 +84,22 @@
     });
   }
 
-  // 3. Scroll-triggered staggered reveals (progressive enhancement)
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("has-motion");
-
-    const assignStagger = (selector, modulo) => {
-      document.querySelectorAll(selector).forEach((el, idx) => {
-        el.setAttribute("data-reveal", "");
-        if (modulo > 1) {
-          el.style.setProperty("--stagger", String(idx % modulo));
-        }
-      });
-    };
-
-    assignStagger(".section-head", 1);
-    assignStagger(".platform-visual-col", 1);
-    assignStagger(".accordion-item", 4);
-    assignStagger(".workspace-group", 1);
-    assignStagger(".desk-card", 4);
-    assignStagger(".pkg-card", 4);
-    assignStagger(".gov-card", 2);
-    assignStagger(".faq-item", 6);
-    assignStagger(".cta-card", 1);
-
-    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
-    revealEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add("is-visible");
-      } else {
-        revealObserver.observe(el);
-      }
-    });
-  }
-
-  // 4. "How Telemex works" accordion + smooth paired image cross-fade
+  // 4. "How Telemex works" accordion
   const accordionItems = document.querySelectorAll("#platform-accordion .accordion-item");
   const accordionImage = document.getElementById("platform-accordion-image");
-  let swapTimer = null;
+  const platformGrid = document.querySelector(".platform-grid");
+  const visual = accordionImage?.closest(".platform-visual-col");
+  const splitLayout = window.matchMedia("(min-width: 1024px)");
+
+  function positionVisual() {
+    if (!visual) return;
+    const panel = platformGrid.querySelector(".is-open .accordion-panel-inner");
+    if (splitLayout.matches) platformGrid.append(visual);
+    else panel.append(visual);
+  }
+
+  positionVisual();
+  splitLayout.addEventListener("change", positionVisual);
 
   accordionItems.forEach((item) => {
     const trigger = item.querySelector(".accordion-trigger");
@@ -150,23 +120,13 @@
         if (otherTrigger) otherTrigger.setAttribute("aria-expanded", active ? "true" : "false");
         if (otherIcon) otherIcon.textContent = active ? "−" : "+";
         if (otherPanel) otherPanel.inert = !active;
-
-        if (active && accordionImage) {
-          const nextSrc = other.getAttribute("data-image");
-          const nextAlt = other.getAttribute("data-alt");
-          if (nextSrc && accordionImage.getAttribute("src") !== nextSrc) {
-            if (swapTimer) clearTimeout(swapTimer);
-            accordionImage.classList.add("is-swapping");
-            swapTimer = setTimeout(() => {
-              accordionImage.setAttribute("src", nextSrc);
-              if (nextAlt) accordionImage.setAttribute("alt", nextAlt);
-              accordionImage.classList.remove("is-swapping");
-            }, 140);
-          } else if (nextAlt) {
-            accordionImage.setAttribute("alt", nextAlt);
-          }
-        }
       });
+
+      if (accordionImage) {
+        accordionImage.alt = item.dataset.alt;
+        accordionImage.src = item.dataset.image;
+        positionVisual();
+      }
     });
   });
 
@@ -188,5 +148,68 @@
       if (icon) icon.textContent = nextOpen ? "−" : "+";
     });
   });
+
+  // Scroll the archive files out of their folder, one at a time.
+  // Without motion support the semantic card grid remains fully expanded.
+  const fileMotion = window.matchMedia(
+    "(min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)"
+  );
+  const folders = Array.from(document.querySelectorAll(".workspace-group"));
+  const fileTracks = folders.map((folder) => {
+    const track = document.createElement("div");
+    folder.before(track);
+    track.append(folder);
+    const cards = Array.from(folder.querySelectorAll(".desk-card"));
+    const pocket = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    pocket.setAttribute("class", "folder-pocket");
+    pocket.setAttribute("viewBox", "0 0 600 144");
+    pocket.setAttribute("preserveAspectRatio", "none");
+    pocket.setAttribute("aria-hidden", "true");
+    pocket.setAttribute("focusable", "false");
+    // Die-cut opening, folded side gussets and a pressed bottom seam.
+    pocket.innerHTML = `
+      <path class="folder-pocket-body" d="M12 8H174C194 8 196 28 222 28H378C404 28 406 8 426 8H588Q599 8 599 20V128Q599 143 584 143H16Q1 143 1 128V20Q1 8 12 8Z"/>
+      <path class="folder-pocket-fold" d="M2 24 18 46V125L7 136Q1 133 1 124ZM598 24 582 46V125L593 136Q599 133 599 124Z"/>
+      <path class="folder-pocket-rim" d="M12 10H174C194 10 196 30 222 30H378C404 30 406 10 426 10H588"/>
+      <path class="folder-pocket-seam" d="M18 48V125Q18 130 24 130H576Q582 130 582 125V48M26 136H574"/>`;
+    folder.querySelector(".workspace-cards").append(pocket);
+    cards.forEach((card, index) => {
+      card.style.setProperty("--file-index", index);
+      card.style.setProperty("--file-order", index + 1);
+    });
+    return { track, folder, cards };
+  });
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+  let fileFrame = null;
+  const updateFiles = () => {
+    fileFrame = null;
+    if (!fileMotion.matches) return;
+    fileTracks.forEach(({ track, folder, cards }) => {
+      const rect = track.getBoundingClientRect();
+      const stickyTop = parseFloat(getComputedStyle(folder).top);
+      const travel = Math.max(1, track.offsetHeight - folder.offsetHeight);
+      const progress = clamp((stickyTop - rect.top) / travel);
+      cards.forEach((card, index) => {
+        // Each file finishes rising before the next begins.
+        const phase = clamp(progress * cards.length - index);
+        const eased = phase * phase * (3 - 2 * phase);
+        const restingY = 176 + index * 20;
+        const raisedY = -16 + index * 3;
+        card.style.setProperty("--file-y", `${restingY + (raisedY - restingY) * eased}px`);
+        card.style.setProperty("--file-angle", `${(1 - eased) * (index % 2 ? 1 : -1)}deg`);
+      });
+    });
+  };
+  const queueFiles = () => {
+    if (fileFrame === null) fileFrame = requestAnimationFrame(updateFiles);
+  };
+  const syncFileMotion = () => {
+    fileTracks.forEach(({ track }) => track.classList.toggle("file-scroll-track", fileMotion.matches));
+    queueFiles();
+  };
+  window.addEventListener("scroll", queueFiles, { passive: true });
+  window.addEventListener("resize", queueFiles);
+  fileMotion.addEventListener("change", syncFileMotion);
+  syncFileMotion();
 
 })();
