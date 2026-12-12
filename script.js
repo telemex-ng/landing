@@ -55,6 +55,7 @@
   // 2. Mobile navigation drawer toggle
   const menuBtn = document.getElementById("mobile-menu-btn");
   const navDrawer = document.getElementById("mobile-nav-drawer");
+  const menuClose = document.getElementById("mobile-menu-close");
 
   if (menuBtn && navDrawer) {
     const closeDrawer = () => {
@@ -71,6 +72,8 @@
       document.body.classList.toggle("menu-open", !isOpen);
       menuBtn.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
     });
+
+    menuClose?.addEventListener("click", () => { closeDrawer(); menuBtn.focus(); });
 
     navDrawer.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeDrawer);
